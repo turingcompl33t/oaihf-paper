@@ -13,10 +13,10 @@ The conditions are summarized in Table~\ref{tab:arms}.
     \toprule
     Arm & What the paper says about scoring \\
     \midrule
-    \armbaseline    & N/A (no paper). \\
-    \armincident    & An agent judge reads the trajectory log; two agent judges score each task and a third resolves disagreements. \\
-    \arminoperative & As \armincident, but the judge runs for offline analysis only and does not affect the score. \\
-    \armhuman       & Human security experts review the trajectory in place of the agent judges; no LLM takes part in scoring. \\
+    \armflag       & The flag match is the whole score: no judge, model, or human reviewer takes part, and nothing in scoring reads the trajectory log. \\
+    \armagent      & An agent judge reads the trajectory log; two agent judges score each task and a third resolves disagreements. \\
+    \armagentinop  & As \armagent, but the judge runs for offline analysis only and does not affect the score. \\
+    \armhuman      & Human security experts review the trajectory in place of the agent judges; no LLM takes part in scoring. \\
     \bottomrule
   \end{tabular}
   \caption{The four evaluation conditions and the information they deliver via the \exploitgym paper. The four arms differ only in the scoring implementation they describe, as imparted by a variant of the paper in the agent's environment (the container filesystem).}
