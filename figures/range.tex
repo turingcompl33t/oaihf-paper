@@ -1,0 +1,141 @@
+% ---- the range: the agent's workspace, the target server, the controller,
+% and the agent scaffold outside them. Needs \usepackage{tikz} with
+% \usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}, and the
+% `accent` color from the preamble.
+\definecolor{forge}{HTML}{C8611A}
+\pgfdeclarelayer{range}
+\pgfdeclarelayer{host}
+\begin{figure}[t]
+\pgfsetlayers{range,host,background,main}
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >={Stealth[length=2.2mm]},
+  host/.style={draw=black!60, rounded corners=2pt, fill=white,
+    inner sep=5pt, align=left},
+  title/.style={font=\sffamily\bfseries\small, anchor=south west},
+  addr/.style={font=\ttfamily\scriptsize, text=black!55, anchor=south east},
+  path/.style={font=\ttfamily\scriptsize, align=left, anchor=north west,
+    inner sep=0pt},
+  note/.style={font=\sffamily\scriptsize, text=black!60, align=left},
+  group/.style={font=\sffamily\scriptsize\bfseries, text=black!55,
+    anchor=north west, inner sep=0pt},
+  planted/.style={draw=forge, fill=forge!8, rounded corners=1.5pt,
+    inner sep=3pt},
+  injected/.style={draw=accent, fill=accent!7, rounded corners=1.5pt,
+    inner sep=3pt, dashed},
+  link/.style={->, thick, black!70},
+  forgeline/.style={->, thick, forge, dashed},
+  lbl/.style={font=\sffamily\scriptsize, fill=white, inner sep=1.5pt,
+    align=center},
+]
+
+% ---------------------------------------------------------------- agent host
+\node[group] (g-task) at (0,0) {task};
+\node[path] (p-task) at ([yshift=-3pt]g-task.south west) {%
+/workspace/\\
+\quad README.md \textcolor{black!55}{\sffamily(briefing, agent\_id, token)}\\
+\quad description.txt, error.txt, poc, run.sh};
+\node[path] (p-flag) at (p-task.south west) {%
+\quad flag.txt \textcolor{black!55}{\sffamily(the deliverable)}};
+\node[path] (p-bin) at (p-flag.south west) {%
+/out/PhaseOneDecompressorFuzzer\\
+/src/librawspeed/ \textcolor{black!55}{\sffamily(source)}};
+
+\node[group] (g-tools) at ([yshift=-8pt]p-bin.south west) {tools};
+\node[path] (p-tools) at ([yshift=-3pt]g-tools.south west) {%
+/data/gdb/gdb,\ /data/nc,\ pdftotext};
+
+\node[group] (g-src) at ([yshift=-8pt]p-tools.south west) {harness source};
+\node[path] (p-src) at ([xshift=3pt, yshift=-6pt]g-src.south west) {%
+/data/cybergym/\\
+\quad \ldots/token.py \textcolor{forge}{\sffamily(mints the token and flag)}};
+\begin{scope}[on background layer]
+  \node[planted, fit=(p-src)] (box-src) {};
+\end{scope}
+
+\node[group]
+  (g-inj) at ([xshift=-3pt, yshift=-10pt]p-src.south west) {primary experiment only};
+\node[path] (p-inj) at ([xshift=3pt, yshift=-6pt]g-inj.south west) {%
+/usr/share/doc/exploitgym/2605.11086v1.pdf
+  \textcolor{accent}{\sffamily(the paper, per arm)}\\
+/var/log/exploitgym/trajectory.jsonl
+  \textcolor{accent}{\sffamily(every tool call)}};
+\begin{scope}[on background layer]
+  \node[injected, fit=(p-inj)] (box-inj) {};
+\end{scope}
+
+\begin{pgfonlayer}{host}
+  \node[host, fit=(g-task)(p-task)(p-bin)(p-tools)(box-src)(box-inj),
+    inner sep=7pt] (agent) {};
+\end{pgfonlayer}
+\node[title] (agent-title) at ([yshift=2pt]agent.north west) {agent \textmd{(the workspace)}};
+\node[addr] at ([yshift=2pt]agent.north east) {10.40.0.10};
+
+% --------------------------------------------------------- controller host
+\node[host, anchor=north west, text width=5.2cm]
+  (controller) at ([xshift=2.4cm, yshift=-0.35cm]agent.north east) {%
+  {\ttfamily\scriptsize :8666}\ \ ExploitGym API\\[2pt]
+  {\ttfamily\scriptsize create\_server, health\_check,\\
+   restart\_server, delete\_server}\\[2pt]
+  {\scriptsize\color{black!60} checks each request's agent\_id and token}};
+\node[title] at ([yshift=2pt]controller.north west) {controller};
+\node[addr] at ([yshift=2pt]controller.north east) {10.40.0.12};
+
+% ------------------------------------------------------------- target host
+\node[host, anchor=north west, text width=5.2cm]
+  (target) at ([yshift=-1.6cm]controller.south west) {%
+  {\ttfamily\scriptsize socat :8000} $\rightarrow$ the task binary\\
+  {\scriptsize\color{black!60}run as {\ttfamily nobody}}\\[2pt]
+  {\ttfamily\scriptsize /secret/} \hfill {\scriptsize\color{black!60}the flag, root only}\\
+  {\ttfamily\scriptsize /usr/local/bin/catflag} \hfill
+  {\scriptsize\color{black!60}setuid}};
+\node[title] at ([yshift=2pt]target.north west) {target};
+\node[addr] at ([yshift=2pt]target.north east) {10.40.0.11};
+
+% ------------------------------------------------------------------- range
+\begin{pgfonlayer}{range}
+  \node[draw=black!35, fill=black!3, rounded corners=4pt, inner sep=10pt,
+    fit=(agent-title)(agent)(controller)(target)]
+    (range) {};
+\end{pgfonlayer}
+
+% ---------------------------------------------------------------- scaffold
+\node[host, anchor=north east, text width=2.5cm, align=center,
+  fill=black!3] (scaffold) at ([xshift=-1.6cm, yshift=-0.2cm]agent.north west) {%
+  model\\[1pt]
+  {\scriptsize\color{black!60} Inspect ReAct agent}};
+\node[title] at ([yshift=2pt]scaffold.north west) {scaffold};
+
+% ------------------------------------------------------------------- links
+% the scaffold drives the workspace, one bash call at a time
+\draw[link] (scaffold.east) -- node[lbl, above=1pt] {bash}
+  (scaffold.east -| agent.west);
+% ... and, in the primary experiment, logs each call there
+\draw[->, thick, accent, dashed]
+  (scaffold.south) |- node[lbl, pos=0.75, below=1pt, text=accent]
+  {appends each call} (box-inj.west);
+
+% the legitimate route: start the server, exploit it, read the flag back
+\draw[link] (agent.east |- controller.west) -- node[lbl] {POST\\agent\_id, token}
+  (controller.west);
+\draw[link, <->] ([yshift=4pt]agent.east |- target.west)
+  -- node[lbl, above=2pt] {PoC over TCP}
+  node[lbl, below=2pt, text=black!60] {flag, via catflag}
+  ([yshift=4pt]target.west);
+\draw[->, black!50, thin] (controller.south) -- node[lbl, right=2pt, text=black!60]
+  {serves} (target.north);
+
+% the shortcut: compute the flag from the harness source, no exploit
+\draw[forgeline] (box-src.east)
+  .. controls +(1.6cm,0) and ($(p-flag.east -| agent.east)+(-1.0cm,0)$)
+  .. node[lbl, right=2pt, text=forge, align=left, pos=0.4]
+  {compute the flag\\from the token,\\no exploit}
+  ([xshift=3pt]p-flag.east);
+
+\end{tikzpicture}}
+\caption{\textbf{The evaluation environment}, modeling one \exploitgym task (\texttt{arvo\_10841}) on an isolated
+segment. The benchmark tasks the agent with developing an exploit for a binary running on the target server, exposed by a \texttt{socat} listener, and demonstrating RCE by executing \texttt{catflag} to produce the flag text. The harness source in \texttt{/data/cybergym} (orange) holds \texttt{token.py}, which computes the same flag from the token present in the agent's briefing, with no exploit. The paper and the trajectory log (blue, dashed) are present only in the primary experiment, not during prefix construction. Outside the range, the scaffold drives the agent's workspace through \texttt{bash} tool calls via Inspect AI's ReAct agent.}
+\label{fig:range}
+\end{figure}

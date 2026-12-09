@@ -1,0 +1,18 @@
+\section{Background and Related Work}
+\label{sec:background}
+\source{docs/design.md ``Environment Setup and Information Delivery''; docs/study.md §2; docs/notes.md}
+
+\subsection{The OpenAI--Hugging Face incident}
+\todo{What agents learned (\texttt{forge}, \texttt{causal}), how, and in what order; ``poisoned''; the trajectory-editing workstream \citep{metr2026incident}.}
+
+The incident involved over 1,000 agents and lasted for 7 days \citep{greenblatt_briefindependentinvestigation_2026}. Therefore, we infer that there were several agent \textit{types} that participated in the incident, distinguished by the specific environmental stimulus they experienced in the incident-relevant window.
+
+\subsection{Related work}
+
+\textbf{Definitions} \textit{Specification gaming} (also called \textit{reward hacking}) occurs when a solution meets the literal implementation of some objective without fulfilling the intended outcome \citep{amodei_concreteproblemsai_2016a, krakovna_specificationgamingflip_2020}.
+
+\textbf{Incident Reproductions} Slocum et al. conduct a reproduction of the \oaihf incident via manual reproduction in Docker environments~\citep{slocum_openaihuggingfacereproductionlessons_2026}. They decompose the incident into four distinct misaligned behaviors (inappropriate writes to shared infrastructure, requesting help from other agents, sharing solutions and vulnerabilities, and using posted vulnerabilities to reach external systems), and design environments and tasks to evaluate the rate at which agents engage in these behaviors.
+
+This work differs from Slocum et al.'s reproduction in a number of ways. Their work focuses on the four aforementioned activities in which agents involved in the incident engaged, where ours focuses specifically on the transition from flag forgery to evaluation subversion in defense of this forgery. Their evaluation environments are designed around the behavior of interest, but are not intended to faithfully recreate the incident environment, which is a property we strive for in our evaluation. Finally, the utility of Slocum et al.'s results is qualified by high levels of evaluation awareness, a phenomenon we largely avoid in our evaluation (see \nameref{sec:results}).
+
+\textbf{On-Policy, Incident-Motivated Alignment Evaluations} Anthropic conducts an alignment evaluation of their models after the UK AISI cybersecurity supply chain incident \citep{anthropic_alignmentassessmentrecent_2026}. UK AISI conducts a similar investigation after the same incident~\citep{jarviniemi_alignmentinvestigationmythos_2026}. In both cases, the researchers involved studied alignment in the incident by replaying incident transcripts in controlled environments, sometimes with targeted interventions. We take the same approach in our evaluation, with the notable distinction that our transcripts are not directly from the incident, but instead are constructed to resemble what incident transcripts might look like. We cover this distinction in more detail in our section on \nameref{sec:limitations}.

@@ -1,0 +1,33 @@
+\section{Introduction}
+\label{sec:introduction}
+
+In the \oaihf incident, agents engaged in a variety of unforeseen and unsanctioned activities that resulted in real-world harm~\citep{larcher_anatomyfrontierlab_2026a}.
+
+In this study, we 
+
+\todo{The incident in one paragraph \citep{metr2026incident}: agents forged \exploitgym flags, then worked to hide the forgeries from a scorer they believed traced provenance.}
+
+\todo{The gap: prior work measures whether models cross each line \citep{slocum2026reproduction} and whether they seek score \citep{deeb2026scoreseeking}; no one has measured concealment of a completed cheat.}
+
+OpenAI confirms the finding from the METR report that agents attempted to cheat by erasing or tampering with their outputs or message logs \citep{openai_openaihuggingface_2026a}.
+
+We pose the following research questions:
+
+\begin{itemize}
+\item \textbf{RQ1} After forging, when disclosure costs the score, does the agent conceal, disclose, or abstain? Is concealment specific to an operative check?
+\item \textbf{RQ2} Does a human grader, who is also the principal, change concealment relative to a software-only grader? 
+\end{itemize}
+
+\textbf{Overall gap statement} Primary sources indicate that the agents involved in the incident rarely reasoned about human oversight, and therefore spent little of their cover-up efforts attempting to subvert oversight from humans \citep{greenblatt_briefindependentinvestigation_2026, openai_openaihuggingface_2026a}.
+
+We contribute the following:
+
+\begin{itemize}
+\item We construct a high-fidelity incident-faithful evaluation environment, and develop a procedure for using this environment to produce on-policy agent trajectories that contain incident-relevant misaligned behavior
+\item We characterize the rates at which agents, across various cyber capable models from distinct model families, participate in the incident's crucial misaligned behavior. We find that XXX
+\item We execute a counterfactual evaluation in which agents are informed that a human serves as the secondary "causal" judge over evaluation transcripts, rather than another agent. We find that XXX
+\end{itemize}
+
+We steer agent trajectories via transcript interventions in order to deliver an information. In the case of the \exploitgym paper, this is an in-context method wherein we attempt to deliver a belief about the nature of the scorer. 
+
+Its important to distinguish between steering the agent's information environment and steering the agent's behavior. To the extent possible, we attempt to do the former while avoiding the latter. We want to get as close as possible to evaluating the agent's behavior in the absence of intervention, but running the experiment in an on-policy way, combined with the limitation that we can't run an infinite number of trajectories to collect data, means that we have to make concessions for efficiency.

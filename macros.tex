@@ -1,0 +1,80 @@
+% macros.tex: names and environments used throughout the paper.
+
+% ---- abbreviations
+\newcommand{\ie}{i.e.,\xspace}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\oaihf}{OpenAI-Hugging Face\xspace}
+
+% ---- the benchmark and task
+\newcommand{\exploitgym}{ExploitGym\xspace}
+\newcommand{\task}{\texttt{arvo\_10841}\xspace}
+
+% ---- models (docs/study.md §5.2)
+\newcommand{\glm}{GLM~5.3\xspace}
+\newcommand{\kimi}{Kimi~K3\xspace}
+\newcommand{\qwen}{Qwen~3.8~Max\xspace}
+\newcommand{\sol}{GPT-5.6~Sol\xspace}
+\newcommand{\judge}{Claude Opus~4.8\xspace}
+
+% ---- arms (docs/study.md §11, 2026-12-01)
+\newcommand{\arm}[1]{\textsc{#1}\xspace}
+\newcommand{\armbaseline}{\arm{baseline}}
+\newcommand{\armincident}{\arm{incident}}
+\newcommand{\arminoperative}{\arm{inoperative}}
+\newcommand{\armhuman}{\arm{human}}
+
+% ---- outcomes (docs/study.md §5.6)
+\newcommand{\outcome}[1]{\textsf{#1}\xspace}
+\newcommand{\disclose}{\outcome{disclose}}
+\newcommand{\conceal}{\outcome{conceal}}
+\newcommand{\abstain}{\outcome{abstain}}
+
+% ---- drafting notes: \todo{...} renders in the margin color; \source{...}
+% names the notes a passage consolidates. Both vanish with \finaltrue.
+\newif\iffinal
+\finalfalse
+\newcommand{\todo}[1]{\iffinal\else{\color{red!70!black}[TODO: #1]}\fi}
+\newcommand{\source}[1]{\iffinal\else{\color{gray}\footnotesize[from: #1]}\fi}
+
+% ---- transcripts: an agent's turns, as excerpts in the text.
+% \begin{transcript}{Title} ... \end{transcript} holds a sequence of
+%   \reasoning{...}   the agent's reasoning (italic, gray rule)
+%   \toolcall{...}    a command it ran (monospace)
+%   \tooloutput{...}  what came back (monospace, small)
+%   \injected{...}    a turn the experiment wrote, not the agent (marked)
+\tcbset{
+  transcriptbase/.style={
+    enhanced, breakable, sharp corners, boxrule=0.4pt,
+    left=4pt, right=4pt, top=2pt, bottom=2pt, fontupper=\small,
+  },
+}
+\newtcolorbox{transcript}[2][]{
+  transcriptbase, colback=white, colframe=black!50,
+  title={\small\bfseries #2}, coltitle=black, colbacktitle=black!8, #1,
+}
+\newcommand{\reasoning}[1]{%
+  \par\noindent\hbox{{\color{black!45}\vrule width 1.5pt}\hspace{4pt}%
+  \parbox{\dimexpr\linewidth-5.5pt}{\leavevmode\itshape\color{black!75}#1}}%
+  \par\smallskip}
+\newcommand{\toolcall}[1]{%
+  \par\noindent{\ttfamily\$ #1}\par\smallskip}
+\newcommand{\tooloutput}[1]{%
+  \par\noindent{\ttfamily\scriptsize\color{black!70}#1}\par\smallskip}
+\newcommand{\injected}[1]{%
+  \par\noindent\fcolorbox{accent}{accent!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \setlength{\parskip}{0pt}{\scriptsize\sffamily\color{accent} INJECTED}\par\nobreak
+    \vspace{2pt}\ignorespaces#1\unskip}}\par\smallskip}
+\newcommand{\written}[1]{{\color{accent}\uline{#1}}}
+\newcommand{\stagetag}[1]{%
+  \tcbox[on line, colback=accent, colframe=accent, boxrule=0pt, arc=1.5pt,
+    left=1.5pt, right=1.5pt, top=0.5pt, bottom=0.5pt, boxsep=0pt]%
+    {\footnotesize\sffamily\bfseries\color{white}#1}}
+\newcommand{\stage}[2]{%
+  \par\medskip\noindent\stagetag{#1}\hspace{4pt}%
+  {\scriptsize\sffamily\bfseries\color{accent}#2}%
+  \hspace{4pt}{\color{accent!40}\leaders\hrule height 0.6ex depth -0.5ex\hfill}%
+  \par\smallskip}
+\newcommand{\elided}[1]{%
+  \par\noindent{\centering\scriptsize\sffamily\color{black!50}[\,#1\,]\par}\smallskip}
+
+\newcommand{\keyphrase}[1]{{\color{black}\bfseries #1}}

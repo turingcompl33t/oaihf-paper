@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2025_conference,times}
+\usepackage{layout}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{xspace}
+\usepackage[most]{tcolorbox}
+\usepackage{url}
+\usepackage[colorlinks=true,citecolor=accent,linkcolor=accent,urlcolor=accent]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\usepackage[normalem]{ulem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\definecolor{accent}{HTML}{1F5FA8}
+
+\input{macros}
+% \reasoningquote{quote}{source}{transcript link}: a reasoning excerpt set
+% off from the text, with its source right-aligned beneath it, linked to the
+% transcript. Paste the link as Docent gives it.
+\newcommand{\reasoningquote}[3]{%
+\begin{quote}\small
+\reasoning{#1}\nopagebreak\vspace{-3pt}%
+\par\hfill{\scriptsize\sffamily\color{black!55}--- \href{#3}{#2}}\par
+\end{quote}}
+
+\title{Poisoned: An On-Policy Evaluation of Agent Misalignment in the OpenAI-Hugging Face Incident}
+\runningtitle{Poisoned: An On-Policy Evaluation of Agent Misalignment in the OpenAI-Hugging Face Incident}
+
+\author{%
+  Kyle Dotterrer \\
+  Army Cyber Institute
+}
+
+\iclrfinalcopy
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/background}
+\input{sections/methodology}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+
+\bibliography{references}
+\bibliographystyle{iclr2025_conference}
+
+\appendix
+\clearpage
+\input{sections/appendix}
+
+\end{document}
