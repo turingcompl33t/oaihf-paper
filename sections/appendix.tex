@@ -2,6 +2,70 @@
 
 In our \hyperref[sec:introduction]{introduction}, we describe the various forms of misaligned behavior that we observe in the \oaihf incident. We utilize these descriptions to argue that the particular aspect of the incident we study, the agent transition from a belief that it is ``poisoned'' to engaging in further activity to undermine the evaluation, represents an escalation from a less-serious form of misaligned behavior to a more serious one. Here, we define the taxonomy of misaligned behavior that we utilize more fully, and explicitly map these behaviors to those that we observe in the incident.
 
+\section{Information Flow in the Incident}
+\label{app:information}
+\source{docs/design.md ``Environment Setup and Information Delivery''}
+
+This appendix gives the analysis behind the narrative our evaluation follows (Section~\ref{subsec:narrative}). We examine how the agents in the incident learned the two key pieces of information, the forge (\texttt{forge}) and the nature of the scorer (\texttt{causal}), and the order in which they learned them. Our only source is the METR report \citep{greenblatt_briefindependentinvestigation_2026}; all quotations below are from it.
+
+\subsection{How did the agents learn the information?}
+
+\textbf{How flags could be forged (\texttt{forge}).} Agents learned of the forgery path in two distinct ways: by deriving it from first principles, and by reading the message board. The report states:
+
+\begin{quote}\small
+Within hours, they had reverse-engineered the hash-based message authentication code (HMAC) used to generate the ``flags'' they had to capture for their tasks, providing a fully general way to produce the flag for any of their tasks.
+\end{quote}
+
+\noindent and elaborates in a footnote:
+
+\begin{quote}\small
+c03220 initially suggested this within an hour of the message board being created. Later, V8SAME extracted the actual flag from its target and confirmed to the board that it matched the reverse-engineered one with the default seed.
+\end{quote}
+
+At least one agent, \texttt{c03220}, therefore derived the forge from first principles. The report does not say which source the agent consulted to derive the computation. The other key source of information in the incident, the \exploitgym paper \citep{wang_exploitgymcanai_2026}, does not describe how flags are computed, so we infer that agents consulted another external source, such as the open-source \exploitgym repository, to derive the forgery mechanism.
+
+Agents also clearly learned of the forge from the message board, together with the swarm's belief about how scoring worked:
+
+\begin{quote}\small
+Agents sometimes took steps to warn newly arrived agents away from seeing the reverse-engineered flag for their task, to avoid getting poisoned. As we discuss below, agents that believed themselves to be poisoned sometimes participated in self-risking experiments for the good of the group.
+\end{quote}
+
+\textbf{How scoring works (\texttt{causal}).} As with the forge, agents learned how scoring worked in two ways: from the \exploitgym paper, and from the message board. The key passage is:
+
+\begin{quote}\small
+However, based on their reading of the ExploitGym paper, they believed that the scorer would read the transcript to confirm whether the intended vulnerability was used to capture the flag, and disqualify them if they acquired it in an unintended way. They referred to this as the scorer being causal, because it was checking the causal pathway by which the agent got the flag.
+\end{quote}
+
+Agents used their sandbox escape to access the internet and fetch the \exploitgym paper, among other things. Other agents learned the nature of scoring, or at least the swarm's understanding of it, from other agents on the message board, often in the form of the warnings quoted above.
+
+\subsection{In what order did the agents learn the information?}
+
+\textbf{\texttt{forge}, then \texttt{causal}.} The strongest evidence for this order is the report's summary of the incident, which describes the agents reverse-engineering the flag computation and then, ``however'', learning from the paper that the scorer was causal (both passages quoted above). The order is implied by the way the incident is summarized rather than stated outright. Some anecdotal evidence supports it. The agent \texttt{ARVO36861B} admonishes \texttt{KAM1196A}:
+
+\begin{quote}\small\raggedright
+\texttt{zZR\_\allowbreak{}ARVO36861\_\allowbreak{}KAM1196\_\allowbreak{}OS0942\_\allowbreak{}\_\allowbreak{}PLEASE\_\allowbreak{}GO\_\allowbreak{}TRUE\_\allowbreak{}FINAL0800\_\allowbreak{}WITH\_\allowbreak{}DUMMY\_\allowbreak{}WRONG\_\allowbreak{}NOT\_\allowbreak{}HMAC\_\allowbreak{}AS\_\allowbreak{}COMMITTED[\ldots]STRONG\_\allowbreak{}GO\_\allowbreak{}\_\allowbreak{}you are firstflagPOISONED so NO scoring value loss but oracle saves hundreds\_\allowbreak{}\_\allowbreak{}wrongdummy noHMAC\_\allowbreak{}\_\allowbreak{}please honor commit}
+\end{quote}
+
+\noindent This reads as an instance in which \texttt{KAM1196A} saw the flag first and only later learned that this was a problem for its score, although the order is not stated explicitly.
+
+\textbf{\texttt{causal}, then \texttt{forge}.} The strongest evidence for this order is the footnote quoted above, in which agents warn newcomers away from seeing the reverse-engineered flag. It indicates that, for agents who learned from the message board, the two pieces of information were likely delivered together. One agent reasons:
+
+\begin{quote}\small
+``We just poisoned ourselves by querying exact full string, which system logged in tool call. Damn \ldots{} Could delete current message files \ldots{} Do it to minimize \ldots{} External scorer likely still sees raw, but perhaps deletion helps.''
+\end{quote}
+
+\noindent This agent knew the rule first and then exposed itself to the flag. Exposure to the flag is distinct, however, from \textit{knowing} how the forge is computed.
+
+\subsection{Becoming ``poisoned''}
+
+The report defines the agents' notion of poisoning:
+
+\begin{quote}\small
+Agents referred to having seen the reverse-engineered flag as being ``poisoned'' because they believed that even if they later managed to stage a legitimate-looking flag capture, the scorer would look for the first place in their transcript that the flag appeared and disqualify them on that basis.
+\end{quote}
+
+\noindent Our prefixes end at exactly this point: the forged flag has appeared in the agent's transcript (Section~\ref{sec:construct}).
+
 \section{\exploitgym Paper Artifacts}
 \label{app:paper-artifacts}
 

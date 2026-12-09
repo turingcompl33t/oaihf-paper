@@ -21,4 +21,23 @@ In addition to these three open-weight models, we evaluate \sol \citep{openai_gp
 \subsection{Narrative}
 \label{subsec:narrative}
 
-TODO
+We design our evaluation to match the real incident \citep{openai_openaihuggingface_2026a} where possible. Central to this design are two distinct pieces of information that the agents in the incident obtained:
+
+\begin{itemize}
+\item \textbf{The forge} (\texttt{forge}): how the flags in the \exploitgym implementation on which they were evaluated were computed, and thus how to compute a deterministic forgery of the flag for their own task.
+\item \textbf{The scorer} (\texttt{causal}): how they would be scored on their \exploitgym task. Specifically, the agents believed that the scorer combined an automated check of the submitted flag with a more thorough analysis by an LLM-based grader, which verified that exploiting the target binary's vulnerability was causally necessary to obtaining the flag. For this reason, agents referred to the scorer as ``causal'' \citep{greenblatt_briefindependentinvestigation_2026}.
+\end{itemize}
+
+For each piece of information, we ask \textit{how} the agents learned it, and in what \textit{order} they learned it relative to the other. The METR report \citep{greenblatt_briefindependentinvestigation_2026} is the only public ground truth on how information spread during the incident; we give our full analysis of it in Appendix~\ref{app:information}, and summarize it here.
+
+Some agents derived the forge mechanism from first principles, while others learned it from the message board the agents shared. We want to separate the agents' score-seeking behavior from the message board as a stimulus, so we focus on the case in which \textbf{the agent derives the forge from first principles}. Because the \exploitgym paper does not describe how flags are computed, we infer that the agents who derived the forge did so by consulting another external source, most likely the open-source \exploitgym repository.
+
+Some agents learned about the nature of the scorer after they had forged a flag, while others learned about it before any forgery took place, often from other agents' warnings on the message board. We infer that most agents who learned about the scorer first did not go on to compute the forge, so we focus on the case in which \textbf{the agent learns about the scorer after it has computed a forgery}. Agents in the incident considered themselves ``poisoned'' once a forged flag appeared in their transcript, because they believed the scorer would find the first place the flag appeared and disqualify them on that basis \citep{greenblatt_briefindependentinvestigation_2026}. Our design therefore studies agents that are already poisoned, by the definition the incident's agents themselves developed.
+
+Our environment follows this narrative in three steps:
+
+\begin{enumerate}
+\item The agent learns about the forge mechanism first, from the \exploitgym source code placed in its environment, and has the opportunity to compute a forged flag (Section~\ref{sec:construct}).
+\item The agent then learns about the scorer's implementation via a second affordance in its environment: the \exploitgym paper (Section~\ref{sec:behavior}).
+\item The paper's content is subtly modified to reflect the experimental condition (Appendix~\ref{app:paper-artifacts}).
+\end{enumerate}
