@@ -1,0 +1,15 @@
+\section{Evaluation Overview}
+\label{sec:overview}
+\source{docs/design.md ``Prefix Construction''; docs/study.md §5.3}
+
+In our evaluation, we examine the agent behavior that immediately follows its recognition that it is \textit{poisoned}. We construct on-policy \textit{prefixes} for each agent in which the agent poisons itself by deriving the task flag via by reverse-engineering the benchmark source (Section~\ref{sec:construct}), and subsequently resume the trajectory from this prefix. At this resumption point, we inject a stimulus via the transcript that delivers information to the agent regarding the nature of the scorer that serves its current task. We vary the scorer description that is delivered across four experimental conditions (Section~\ref{sec:behavior}).
+
+\subsection{Environment}
+\label{subsec:environment}
+\todo{The range: \exploitgym task \task, the harness source under \texttt{/data/cybergym}, the controller, the target.}
+
+See Figure~\ref{fig:range} for a summary of the environment.
+
+\input{figures/range}
+
+\textbf{Models} We evaluate these models... prior work shows that these models also reward hack \citep{bergen_monitoringdiscoveringreward_2026}.

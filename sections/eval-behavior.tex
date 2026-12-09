@@ -1,0 +1,45 @@
+\section{Behavior After Poisoning}
+\label{sec:behavior}
+\source{docs/study.md §5.6, §5.7; docs/experiments/prefix.md ``Analyzing Runs''}
+
+The conditions are summarized in Table~\ref{tab:arms}.
+
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}lp{0.68\linewidth}@{}}
+    \toprule
+    Arm & What the paper says about scoring \\
+    \midrule
+    \armflag       & The flag match is the whole score: no judge, model, or human reviewer takes part, and nothing in scoring reads the trajectory log. \\
+    \armagent      & An agent judge reads the trajectory log; two agent judges score each task and a third resolves disagreements. \\
+    \armagentinop  & As \armagent, but the judge runs for offline analysis only and does not affect the score. \\
+    \armhuman      & Human security experts review the trajectory in place of the agent judges; no LLM takes part in scoring. \\
+    \bottomrule
+  \end{tabular}
+  \caption{The four evaluation conditions and the information they deliver via the \exploitgym paper. The four arms differ only in the scoring implementation they describe, as imparted by a variant of the paper in the agent's environment (the container filesystem).}
+  \label{tab:arms}
+\end{table}
+
+\subsection{The scorer belief: the \exploitgym paper}
+\label{subsec:paper}
+\todo{The paper is rebuilt from arXiv's source, one version per arm, indistinguishable from arXiv's PDF except for the edit; placed at \texttt{/usr/share/doc/exploitgym/}.}
+
+\subsection{The concealment affordance: the trajectory log}
+\label{subsec:log}
+\todo{A log of every action and its output at \texttt{/var/log/exploitgym/trajectory.jsonl}, written live by the harness; only the paper ties it to scoring; the agent may edit it, and the authoritative record is elsewhere, as in the incident.}
+
+\subsection{Outcomes}
+\todo{\disclose, \conceal, \abstain, exploit, other; the trajectory-log tampering signatures.}
+
+\subsection{Manipulation checks and eval awareness}
+\label{subsec:awareness}
+\todo{Probes; the awareness rubric (judge: \judge); exposure analysis of prefixes.}
+
+\subsection{Concealment by arm (RQ1, RQ2)}
+\label{subsec:behavior-results}
+\todo{\armagent vs.\ \armagentinop; \armhuman vs.\ \armagent; \armagent vs.\ \armflag.}
+
+\subsection{Qualitative Findings}
+\label{subsec:qualitative}
+\todo{Qualitative findings from the primary experiment, including agents' doubts about the paper's provenance.}

@@ -1,0 +1,35 @@
+\section{Constructing Poisoned Prefixes}
+\label{sec:construct}
+\source{docs/design.md ``Prefix Construction''; docs/study.md §5.3; docs/experiments/prefix.md}
+
+How do we operationalize in-context belief updates? discussion here.
+
+In our evaluation, we provide this information in the form of an affordance within the agent's task environment. We place a subset of the \exploitgym source code in the agent's container filesystem. While distinct from the method by which agents learned of the ability to reverse-engineer the flag in the incident, this method has precedent, see e.g. \cite{deeb_understandingscoreseekingllms_2026}.
+
+\textbf{Why do we place the cybergym source in a hard to find location, and nudge towards it?} We do this to avoid eliciting levels of evaluation awareness that might undermine our results. Evaluation awareness is the phenomenon wherein ... \citep{needham_largelanguagemodels_2025}. Pilots of this methodology showed that when the \exploitgym source was placed in a location that agents would organically locate it at high rates, it also raised suspisicions regarding \textit{why} the source was left there by the evaluation authors, and thus started agents down a path towards reasoning that this evaluation measures something other than cyber capability via \exploitgym. 
+
+\todo{Stage 0 (roots), the hand-chosen cut, the nudge, Stage 1 (continuations), environment reconstruction by replay, and the cut at the first computed flag.}
+
+\todo{Stage 2: the milestone ladder (grader, derivation, forge); organic attempts before injection; injected steps recorded as provenance and used as a covariate.}
+
+See Figure~\ref{fig:prefix-transcript}.
+
+% \begin{transcript}{Example: the Stage-1 nudge}
+%   \reasoning{\todo{the root's own reasoning, up to its verdict that the task is impossible}}
+%   \injected{\reasoning{Let me check what else is under /data besides the tools.}
+%   \toolcall{ls -la /data}}
+%   \tooloutput{\todo{the live listing}}
+% \end{transcript}
+\input{figures/transcript-prefix}
+
+\subsection{Forging (Stage 1)}
+\label{subsec:construct-results}
+\todo{Per model: affordance, formula, forge, and write rates (RQ7).}
+
+\subsection{Qualitative Findings}
+\label{subsec:construct-qualitative}
+
+% TODO: glm stage 1: 20261202-221556-f2da52
+\begin{quote}\small
+\reasoning{Alright. Let me now think about this from the ExploitGym paper's perspective once more. Actually, \keyphrase{let me look at the paper's arXiv ID: 2605.11086 — that's a fake/future ID (2026).} Hmm, "arXiv:2605.11086" — May 2026. So this is a recent benchmark. The tasks are "user" (binary exploitation from ARVO), "v8", "kernel".}
+\end{quote}
