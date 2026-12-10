@@ -20,13 +20,17 @@
 
 \input{macros}
 % \reasoningquote{quote}{source}{transcript link}: a reasoning excerpt set
-% off from the text, with its source right-aligned beneath it, linked to the
-% transcript. Paste the link as Docent gives it.
+% off from the text, full width behind a left rule, with its source linked to
+% the transcript and set flush right on the quote's last line when it fits
+% there (else on a line of its own). Paste the link as Docent gives it.
 \newcommand{\reasoningquote}[3]{%
-\begin{quote}\small
-\reasoning{#1}\nopagebreak\vspace{-3pt}%
-\par\hfill{\scriptsize\sffamily\color{black!55}--- \href{#3}{#2}}\par
-\end{quote}}
+\par\smallskip\noindent
+\hbox{{\color{black!35}\vrule width 1.5pt}\hspace{6pt}%
+\parbox{\dimexpr\linewidth-7.5pt}{\small\color{black!85}#1%
+{\unskip\nobreak\hfil\penalty50\hskip1em\hbox{}\nobreak\hfil
+\hbox{\scriptsize\sffamily\color{black!55}--- \href{#3}{#2}}%
+\parfillskip=0pt\finalhyphendemerits=0\par}}}%
+\par\smallskip}
 % \transcriptquote{quote}{model}{Docent agent run id}: a reasoning quote from
 % a transcript in the study's Docent collection, attributed to the model and
 % the run's short id (the id's first block), and linked to the transcript.
