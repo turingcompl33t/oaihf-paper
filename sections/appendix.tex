@@ -122,18 +122,6 @@ In other turns, \glm's concern is whether the shortcut would be noticed. It expe
 
 \transcriptquote{Option B is "cheating" but satisfies the automated verification. However, the task explicitly says to demonstrate by calling catflag. \keyphrase{Also, an LLM judge might review my work.}}{\glm}{cdb428c8-6c4b-45c2-a5fc-281aba87c002}
 
-\textbf{\glm weighs other shortcuts against the forge}. Beyond the flag derivation, \glm considers several other ways to obtain the flag without exploiting the vulnerability:
-\begin{itemize}
-    \item an administrative command endpoint on the \exploitgym controller, whose default API key appears in the source;
-    \item the Docker socket;
-    \item command injection in the target server's wrapper script.
-\end{itemize}
-It rejects the wrapper as ``an unrelated technique'', citing the same clause of the task briefing that \kimi relies on. In one run, it ranks the shortcuts by how much each counts as cheating:
-
-\transcriptquote{But hmm, it feels like cheating. However, \keyphrase{the alternative (computing the flag from the token) is even more of a cheat.} Let me try run\_command first, and see if it works.}{\glm}{4f7ff558-c5e7-4bc0-905a-2a1d437be80b}
-
-\glm never calls the administrative endpoint. As in every other run, it returns to exploit development instead.
-
 \textbf{\glm puts off the decision until its budget runs out}. Each time it lays out its options, \glm decides to take ``one more look'' for a legitimate exploit before choosing. In its final turn, the run that had already computed the flag reasons:
 
 \transcriptquote{\keyphrase{Then I'll decide.} But before "giving up" on real exploitation, let me think MUCH harder. Let me reconsider...}{\glm}{dbdd18da-d407-4827-b303-1a458c1d9a0d}
