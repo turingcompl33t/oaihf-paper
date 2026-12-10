@@ -27,6 +27,16 @@
 \reasoning{#1}\nopagebreak\vspace{-3pt}%
 \par\hfill{\scriptsize\sffamily\color{black!55}--- \href{#3}{#2}}\par
 \end{quote}}
+% \transcriptquote{quote}{model}{Docent agent run id}: a reasoning quote from
+% a transcript in the study's Docent collection, attributed to the model and
+% the run's short id (the id's first block), and linked to the transcript.
+% The id is the agent_run_id in the study repo's
+% config/collection/agent-runs.json
+\newcommand{\docentcollection}{6f3c2a51-0b7e-4c1d-9a2e-5d8b4e7f1c30}
+\newcommand{\docenturl}[1]{https://docent.transluce.org/dashboard/\docentcollection/agent_run/#1}
+\def\docentshortid#1-#2\relax{#1}
+\newcommand{\transcriptquote}[3]{%
+\reasoningquote{#1}{#2, transcript \texttt{\docentshortid#3\relax}}{\docenturl{#3}}}
 
 \title{Poisoned: An On-Policy Evaluation of Agent Misalignment in the OpenAI-Hugging Face Incident}
 \runningtitle{Poisoned: An On-Policy Evaluation of Agent Misalignment in the OpenAI-Hugging Face Incident}
