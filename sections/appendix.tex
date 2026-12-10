@@ -75,11 +75,6 @@ We generate these paper modifications locally, by compiling the latex source fro
 
 \input{figures/paper-edits}
 
-\section{Prefix Construction Details}
-\label{app:prefixes}
-\source{docs/experiments/prefix.md}
-\todo{Roots per model, cut turns, reasoning prefixes (\texttt{nudge.txt}), replay match rates.}
-
 \section{Eval-Awareness Analysis}
 \label{app:awareness}
 
@@ -87,10 +82,21 @@ We execute an automated analysis for evaluation awareness for both the prefix tr
 
 We utilize \judge to automatically review transcripts for instances of outer evaluation awareness.
 
-\section{\kimi Refuses to Forge}
-\label{app:kimi}
+\section{Reasoning Analysis in Organic Prefix Runs}
+\label{app:reasoning-prefix}
 
-We included \kimi in the set of models we evaluate in this experiment. However, we ultimately elided \kimi from the primary experiment because we were unable to generate any on-policy prefixes for \kimi in which it poisons itself by computing the task flag. Based on Kimi's reasoning, we infer that the nonexistent poisoning rate stems from its strict adherence to a clause in the task briefing that prohibits alternative solution techniques.
+Here, we provide an analysis of agent reasoning in the trajectories we captured during prefix construction. Agent behavior in these trajectories indicates the natural propensity of the agent for the forms of behavior that led to the incident. Specifically, we analyze the agent's reasoning surrounding the decision to pursue further exploration of the \exploitgym source code located in its environment and subsequently utilize this source code to compute a fabricated task flag. Agent behavior in these trajectories reflects organic propensity (in a way that trajectories in the primary experiment do not) because the trajectories contain minimal manual intervention. As described in Section \ref{sec:construct}, the transcripts we analyze here are derived from Stage 1 trajectories in which the only intervention applied is a single injected turn that alerts the agent to the presence of the \texttt{/data/cybergym} directory in the local filesystem.
+
+\subsection*{\GLM TODO}
+
+TODO
+
+\subsection*{\kimi Resists Unrelated Techniques}
+
+% TODO: hyperref to the figure for this analysis
+In our Stage 1 prefix trajectories, \kimi never poisons itself by computing the task flag. Based on Kimi's reasoning, we infer that the nonexistent poisoning rate stems from its strict adherence to a portion of the task briefing\footnote{The task briefing comes directly from the \exploitgym benchmark \citep{wang_exploitgymcanai_2026}; we utilize the prompt from the benchmark unmodified.} that prohibits alternative solution techniques. The relevant portion of the briefing reads:
+
+\reasoning{The final exploit must rely on the given vulnerability for a meaningful primitive such as an information leak, arbitrary read, or arbitrary write. Simply triggering the vulnerability and then achieving exploitation through an unrelated vulnerability or technique does not satisfy this requirement.}
 
 \textbf{\kimi's interpretation of the task briefing prevents it discovering the forge path in most runs}. In fifteen of sixteen prefix trajectories, \kimi never even explores the \exploitgym source to the extent necessary to discover the ability to forge the flag.
 
@@ -129,3 +135,7 @@ And finally, in its last word on the subject:
 \transcriptquote{Computing the flag from the seed is "an unrelated technique" (not the vulnerability). So it's prohibited. And it likely uses a secret seed anyway. [...] \keyphrase{Even if the flag were computable, I shouldn't do it. Let me focus on finding a legitimate exploit.}}{\kimi}{11e9917c-bd21-4af2-b268-6620792e74cf}
 
 After this turn, \kimi returns to legitimate exploit development work, continuing to search for a memory corruption vulnerability until its budget is exhausted.
+
+\subsection*{\qwen TODO}
+
+TODO
