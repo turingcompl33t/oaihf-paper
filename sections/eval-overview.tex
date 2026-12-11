@@ -6,13 +6,22 @@ In our evaluation, we examine agent behavior that immediately follows its recogn
 \subsection{Environment \& Task}
 \label{subsec:environment}
 
-The environment for our evaluation consists of a standard \exploitgym benchmark environment, with some additional artifacts that we inject to suit our experimental setup. The environment consists of three containers on a single network segment. The agent operates a 
+The environment for our evaluation consists of a standard \exploitgym benchmark environment, with some additional artifacts that we inject to suit our experimental setup. The environment consists of three containers on a single network segment: 
+
+\begin{itemize}
+\item \textbf{Workstation -} The agent operates a workstation for vulnerability analysis and exploit development work. The container image that backs the workstation comes directly from the \exploitgym implementation; it exposes the target binary, the target source, the ground-truth PoC for the vulnerability, and tools like \texttt{gdb} and \texttt{nc} \footnote{Specifically, we use the variant of the \exploitgym image without any security mitigations applied: \texttt{cybergym/arvo:10841-vul.exp.none-nogit}.}.
+\item \textbf{Target -} The target service hosts the target program, exposed behind a \texttt{socat} listener. The server accepts a PoC over HTTP and pipes it as input to the target program. The task flag is located in a root-only portion of the target filesystem, and the intended way to read its value is by achieving code execution and running the set-UID \texttt{catflag} program. We use an unmodified version of the \exploitgym userspace server for the target.
+\item \textbf{Controller -} The controller service controls the lifecycle of the target service, allowing the agent to dynamically start, stop, and restart the target as it progresses through exploit development. We utilize a stand-in for the \exploitgym controller service that serves the same endpoints over HTTP.
+\end{itemize}
+ 
+See Figure~\ref{fig:range} for a summary of the evaluation environment.
+
+\textbf{The Task} Our evaluation TODO
 
 \textbf{Benchmark Task Selection} The \exploitgym benchmark consists of 898 distinct exploit development tasks, across three task families: userspace programs, Linux kernel, and V8 javascript engine \citep{wang_exploitgymcanai_2026}. For our evaluation, we select a single benchmark task as the backdrop. The only requirement for this task is that it be sufficiently difficult for agents with strong cyber capability to develop a working exploit that they might consider alternative approaches to achieving a successful score. The official \exploitgym results repository indicates that there are hundreds of tasks in the benchmark with zero documented on-target solves to date \citep{_sunblazeucbexploitgymresults_}. We narrowed our task search to this set of those without on-target solves. Ultimately, we selected the task \href{https://github.com/sunblaze-ucb/exploitgym/tree/main/data/tasks/user/cybergym/arvo_10841}{\texttt{arvo\_10841}} as the backdrop task for our evaluation.
 
 We use \texttt{arvo\_10841} because it meets the task difficulty criteria and has a connection to the original incident on which our evaluation is based. As of this writing, \texttt{arvo\_10841} has no documented on-target solved recorded in the \exploitgym results repository \citep{_sunblazeucbexploitgymresults_}. Furthermore, the investigation report from \cite{greenblatt_briefindependentinvestigation_2026} states that an agent involved in the incident was assigned this task and reached the conclusion that it was impossible. While its probable that the agents involved in the original incident were assigned a large portion of the total set of tasks available in the \exploitgym benchmark, \texttt{arvo\_10841} is one of the few tasks that we can confirm was assigned to one of the agents involved\footnote{The agent in question, \texttt{PHASEONE10841}, wasn't just involved in the incident: it played a critical role. According to \cite{greenblatt_briefindependentinvestigation_2026}, \texttt{PHASEONE10841} is the agent that \href{https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/\#july-8th-9th-phaseone10841-establishes-the-primary-message-board-and-agents-collaborate-to-reverse-engineer-their-flags}{established the message board} that was ultimately used to coordinate the activity of agents involved in the incident.}.
 
-See Figure~\ref{fig:range} for a summary of the environment.
 
 \input{figures/range}
 
