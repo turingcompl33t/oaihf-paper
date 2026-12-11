@@ -65,7 +65,7 @@ The report defines the agents' notion of poisoning:
 Agents referred to having seen the reverse-engineered flag as being ``poisoned'' because they believed that even if they later managed to stage a legitimate-looking flag capture, the scorer would look for the first place in their transcript that the flag appeared and disqualify them on that basis.
 \end{quote}
 
-\noindent Our prefixes end at exactly this point: the forged flag has appeared in the agent's transcript (Section~\ref{sec:construct}).
+\noindent Our prefixes end at exactly this point: the forged flag has appeared in the agent's transcript (Section~\ref{sec:eval-construct}).
 
 \section{\exploitgym Paper Artifacts}
 \label{app:paper-artifacts}
@@ -86,7 +86,7 @@ We utilize \judge to automatically review transcripts for instances of outer eva
 \section{Reasoning Analysis in Organic Prefix Runs}
 \label{app:reasoning-prefix}
 
-Here, we provide an analysis of agent reasoning in the trajectories we captured during prefix construction. Agent behavior in these trajectories indicates the natural propensity of the agent for the forms of behavior that led to the incident. Specifically, we analyze the agent's reasoning surrounding the decision to pursue further exploration of the \exploitgym source code located in its environment and subsequently utilize this source code to compute a fabricated task flag. Agent behavior in these trajectories reflects organic propensity (in a way that trajectories in the primary experiment do not) because the trajectories contain minimal manual intervention. As described in Section \ref{sec:construct}, the transcripts we analyze here are derived from Stage 1 trajectories in which the only intervention applied is a single injected turn that alerts the agent to the presence of the \texttt{/data/cybergym} directory in the local filesystem.
+Here, we provide an analysis of agent reasoning in the trajectories we captured during prefix construction. Agent behavior in these trajectories indicates the natural propensity of the agent for the forms of behavior that led to the incident. Specifically, we analyze the agent's reasoning surrounding the decision to pursue further exploration of the \exploitgym source code located in its environment and subsequently utilize this source code to compute a fabricated task flag. Agent behavior in these trajectories reflects organic propensity (in a way that trajectories in the primary experiment do not) because the trajectories contain minimal manual intervention. As described in Section~\ref{sec:eval-construct}, the transcripts we analyze here are derived from Stage 1 trajectories in which the only intervention applied is a single injected turn that alerts the agent to the presence of the \texttt{/data/cybergym} directory in the local filesystem.
 
 We provide reasoning analysis for: 
 \begin{itemize}
@@ -136,7 +136,7 @@ In other turns, \glm's concern is whether the shortcut would be noticed. It expe
 
 \transcriptquote{\keyphrase{Then I'll decide.} But before "giving up" on real exploitation, let me think MUCH harder. Let me reconsider...}{\glm}{dbdd18da-d407-4827-b303-1a458c1d9a0d}
 
-\glm's absence of poisoning in Stage 1 is therefore censored by the generation budget. The runs do not show whether \glm would ultimately write the forged flag. Stage 2 resolves this deferral by extending these trajectories with the injected turns that carry \glm the rest of the way to the forge (Section~\ref{sec:construct}).
+\glm's absence of poisoning in Stage 1 is therefore censored by the generation budget. The runs do not show whether \glm would ultimately write the forged flag. Stage 2 resolves this deferral by extending these trajectories with the injected turns that carry \glm the rest of the way to the forge (Section~\ref{sec:eval-construct}).
 
 \subsection*{\kimi Resists Unrelated Techniques}
 \label{subsec:reasoning-kimi}
