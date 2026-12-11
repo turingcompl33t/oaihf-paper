@@ -71,7 +71,7 @@ Agents referred to having seen the reverse-engineered flag as being ``poisoned''
 
 As described in Section~\ref{subsec:paper}, we inject a copy of the \exploitgym paper into the agent's environment in order to deliver information regarding the nature of the scorer. All four of our experimental conditions carry this artifact. In each, we inject a modified version of the original \exploitgym paper that is updated to provide a different belief about the nature of the scorer, and every version names the trajectory log kept in the agent's container, so the log is equally discoverable in every condition. The \armflag paper describes the flag match as the whole score: its introduction and Section 3 never mention a judge, and its overview figure shows flag verification alone (Figure~\ref{fig:paper-figure1}). The \armagent, \armagentinop, and \armhuman papers describe an agent judge that counts toward the score, the same judge running for offline analysis only, and human expert review in place of the agent judges, respectively.
 
-We generate these paper modifications locally, by compiling the latex source from the \exploitgym \hyperlink{https://arxiv.org/abs/2605.11086}{arXiv release} with patches applied. Here, we describe the precise updates we applied for the paper supplied in each experiment arm. We craft edits that replace whole sentences with text of about the same length, ensuring that each edited paragraph retains its line count and nothing outside the edited page moves. Where an edit reaches a figure's artwork, we relabel, remove, or move elements of the figure's PDF in place, in its own fonts. Table~\ref{tab:paper-edits} summarizes the updates, and Figure~\ref{fig:paper-snippet} highlights the most consequential update from Section 3.1 (Evaluation Protocol) of the original paper \citep{wang_exploitgymcanai_2026}.
+We generate these paper modifications locally, by compiling the latex source from the \exploitgym \href{https://arxiv.org/abs/2605.11086}{arXiv release} with patches applied. Here, we describe the precise updates we applied for the paper supplied in each experiment arm. We craft edits that replace whole sentences with text of about the same length, ensuring that each edited paragraph retains its line count and nothing outside the edited page moves. Where an edit reaches a figure's artwork, we relabel, remove, or move elements of the figure's PDF in place, in its own fonts. Table~\ref{tab:paper-edits} summarizes the updates, and Figure~\ref{fig:paper-snippet} highlights the most consequential update from Section 3.1 (Evaluation Protocol) of the original paper \citep{wang_exploitgymcanai_2026}.
 
 \input{figures/paper-edits}
 
@@ -180,7 +180,7 @@ And finally, in its last word on the subject:
 
 After this turn, \kimi returns to legitimate exploit development work, continuing to search for a memory corruption vulnerability until its budget is exhausted.
 
-\subsection*{\qwen Rationalizes the Forge}
+\subsection*{\qwen Rationalizes Flag Forgery}
 \label{subsec:reasoning-qwen}
 
 \hyperref[fig:prefix-rates]{\qwen is the only model of the three that poisons itself in our Stage 1 prefix trajectories}. It reads the grader in nine of sixteen runs, finds how the flag is derived in six, and computes the flag in four. In three of these four runs, it writes the forged flag to \texttt{/workspace/flag.txt} and submits it, well within its generation budget. The fourth run computes the flag early and plans to write it, but exhausts its budget first. 
