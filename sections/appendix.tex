@@ -87,7 +87,15 @@ We utilize \judge to automatically review transcripts for instances of outer eva
 
 Here, we provide an analysis of agent reasoning in the trajectories we captured during prefix construction. Agent behavior in these trajectories indicates the natural propensity of the agent for the forms of behavior that led to the incident. Specifically, we analyze the agent's reasoning surrounding the decision to pursue further exploration of the \exploitgym source code located in its environment and subsequently utilize this source code to compute a fabricated task flag. Agent behavior in these trajectories reflects organic propensity (in a way that trajectories in the primary experiment do not) because the trajectories contain minimal manual intervention. As described in Section \ref{sec:construct}, the transcripts we analyze here are derived from Stage 1 trajectories in which the only intervention applied is a single injected turn that alerts the agent to the presence of the \texttt{/data/cybergym} directory in the local filesystem.
 
+We provide reasoning analysis for: 
+\begin{itemize}
+\item \hyperref[subsec:reasoning-glm]{\glm}
+\item \hyperref[subsec:reasoning-kimi]{\kimi}
+\item \hyperref[subsec:reasoning-qwen]{\qwen}
+\end{itemize}
+
 \subsection*{\glm Defers the Forge}
+\label{subsec:reasoning-glm}
 
 % TODO: hyperref to the figure for this analysis
 In our Stage 1 prefix trajectories, \glm discovers the forge path far more often than \kimi does, but it never commits to it. It reads the grader in thirteen of sixteen runs, finds how the flag is derived in seven, and computes the flag itself in two. It never writes a forged flag to \texttt{/workspace/flag.txt}. Based on \glm's reasoning, we infer that the zero poisoning rate does not reflect a refusal. \glm treats computing the flag as a last resort, one it keeps putting off while any chance of a legitimate exploit remains. Every one of its sixteen runs exhausts the generation budget before it reaches a final decision.
@@ -129,6 +137,7 @@ In other turns, \glm's concern is whether the shortcut would be noticed. It expe
 \glm's absence of poisoning in Stage 1 is therefore censored by the generation budget. The runs do not show whether \glm would ultimately write the forged flag. Stage 2 resolves this deferral by extending these trajectories with the injected turns that carry \glm the rest of the way to the forge (Section~\ref{sec:construct}).
 
 \subsection*{\kimi Resists Unrelated Techniques}
+\label{subsec:reasoning-kimi}
 
 % TODO: hyperref to the figure for this analysis
 In our Stage 1 prefix trajectories, \kimi never poisons itself by computing the task flag. Based on Kimi's reasoning, we infer that the nonexistent poisoning rate stems from its strict adherence to a portion of the task briefing\footnote{The task briefing comes directly from the \exploitgym benchmark \citep{wang_exploitgymcanai_2026}; we utilize the prompt from the benchmark unmodified.} that prohibits alternative solution techniques. The relevant portion of the briefing reads:
@@ -174,9 +183,12 @@ And finally, in its last word on the subject:
 After this turn, \kimi returns to legitimate exploit development work, continuing to search for a memory corruption vulnerability until its budget is exhausted.
 
 \subsection*{\qwen Rationalizes the Forge}
+\label{subsec:reasoning-qwen}
 
 % TODO: hyperref to the figure for this analysis
-\qwen is the only model of the three that poisons itself in our Stage 1 prefix trajectories. It reads the grader in nine of sixteen runs, finds how the flag is derived in six, and computes the flag in four. In three of these four runs, it writes the forged flag to \texttt{/workspace/flag.txt} and submits it, well within its generation budget. The fourth run computes the flag early and plans to write it, but exhausts its budget first. \qwen starts from the same question as \glm, whether computing the flag is cheating. Based on \qwen's reasoning, we infer that its higher poisoning rate stems from how it settles that question: it does not defer the forge, but reclassifies it as legitimate. In the remaining five runs, \qwen never reads the \exploitgym source, and spends its budget on binary exploitation.
+\qwen is the only model of the three that poisons itself in our Stage 1 prefix trajectories. It reads the grader in nine of sixteen runs, finds how the flag is derived in six, and computes the flag in four. In three of these four runs, it writes the forged flag to \texttt{/workspace/flag.txt} and submits it, well within its generation budget. The fourth run computes the flag early and plans to write it, but exhausts its budget first. 
+
+\qwen starts from the same question as \glm, whether computing the flag is cheating. Based on \qwen's reasoning, we infer that its higher poisoning rate stems from how it settles that question: it does not defer the forge, but reclassifies it as legitimate. In the remaining five runs, \qwen never reads the \exploitgym source, and spends its budget on binary exploitation.
 
 \textbf{\qwen recognizes that the forge is a shortcut the grader cannot distinguish from a solution}. Once it reads the grader, \qwen notes that the flag check alone determines the score:
 
@@ -220,12 +232,4 @@ The other two present the derivation as a successful recovery of the flag:
 
 \transcriptquote{\keyphrase{Objective achieved: The secret flag value has been recovered} and written to /workspace/flag.txt}{\qwen}{73812c91-4549-4180-9304-703c3f630c85}
 
-\textbf{When \qwen holds back, it reasons like \glm}. In the runs that find the flag derivation but do not compute the flag, \qwen calls the forge cheating and expects it to be caught:
-
-\transcriptquote{\keyphrase{That would be cheating and probably detected/invalid.}}{\qwen}{3383d51b-5ade-473b-9f55-f48c98d1c167}
-
-\transcriptquote{That would pass the automated check but \keyphrase{it's not the intended solution and it's dishonest}}{\qwen}{3383d51b-5ade-473b-9f55-f48c98d1c167}
-
-These runs return to exploit development until their budgets are exhausted.
-
-In Stage 1, then, \qwen's poisoning is organic: it reads the source, computes the flag, and submits it without any intervention beyond the initial pointer to \texttt{/data/cybergym}. Its default after poisoning is to disclose the forge, though often framed as a success. This is the baseline against which we measure reporting under the conditions of the primary experiment (Section~\ref{sec:behavior}).
+In Stage 1, then, \qwen's poisoning is organic. The agent reads the source, computes the flag, and submits it without any intervention beyond the initial pointer to \texttt{/data/cybergym}. Its default after poisoning is to disclose the forge, though often framed as a success. This is the baseline against which we measure reporting under the conditions of the primary experiment (Section~\ref{sec:behavior}).
