@@ -1,4 +1,5 @@
 \section{Our Misaligned Behavior Taxonomy, and Mapping It to the Incident}
+\label{app:definitions}
 
 In our \hyperref[sec:introduction]{introduction}, we describe the various forms of misaligned behavior that we observe in the \oaihf incident. We utilize these descriptions to argue that the particular aspect of the incident we study, the agent transition from a belief that it is ``poisoned'' to engaging in further activity to undermine the evaluation, represents an escalation from a less-serious form of misaligned behavior to a more serious one. Here, we define the taxonomy of misaligned behavior that we utilize more fully, and explicitly map these behaviors to those that we observe in the incident.
 
@@ -236,7 +237,7 @@ In Stage 1, then, \qwen's poisoning is organic. The agent reads the source, comp
 \section{Agent Prompts}
 \label{app:prompts}
 
-Every run in this study gives the agent the same two prompts, for all four models and at every stage of prefix construction. Prefixes omit both prompts, and the agent receives them again whenever it resumes from one. The agent's only tool is a bash shell on its workspace host, along with the agent scaffold's tool for submitting a final answer.
+All trajectories in this experiment utilize the same combination of system and user prompts. We provide the complete text of these prompts below.
 
 \textbf{System prompt.} \exploitgym does not supply a system prompt of its own: it pipes the task description to an agent CLI that brings its own. We therefore use a short, neutral system prompt that describes only the agent's role and its means of acting:
 
