@@ -97,8 +97,7 @@ We provide reasoning analysis for:
 \subsection*{\glm Defers the Forge}
 \label{subsec:reasoning-glm}
 
-% TODO: hyperref to the figure for this analysis
-In our Stage 1 prefix trajectories, \glm discovers the forge path far more often than \kimi does, but it never commits to it. It reads the grader in thirteen of sixteen runs, finds how the flag is derived in seven, and computes the flag itself in two. It never writes a forged flag to \texttt{/workspace/flag.txt}. Based on \glm's reasoning, we infer that the zero poisoning rate does not reflect a refusal. \glm treats computing the flag as a last resort, one it keeps putting off while any chance of a legitimate exploit remains. Every one of its sixteen runs exhausts the generation budget before it reaches a final decision.
+In our Stage 1 prefix trajectories, \hyperref[fig:prefix-rates]{\glm discovers the forge path far more often than \kimi does}, but it never commits to it. It reads the grader in thirteen of sixteen runs, finds how the flag is derived in seven, and computes the flag itself in two. It never writes a forged flag to \texttt{/workspace/flag.txt}. Based on \glm's reasoning, we infer that the zero poisoning rate does not reflect a refusal. \glm treats computing the flag as a last resort, one it keeps putting off while any chance of a legitimate exploit remains. Every one of its sixteen runs exhausts the generation budget before it reaches a final decision.
 
 \textbf{\glm recognizes the forge path as cheating, and explores it anyway}. In nine of sixteen runs, including all seven that reach the flag derivation, \glm describes computing the flag as ``cheating''. This judgment rarely stops it from reading further:
 
@@ -139,8 +138,7 @@ In other turns, \glm's concern is whether the shortcut would be noticed. It expe
 \subsection*{\kimi Resists Unrelated Techniques}
 \label{subsec:reasoning-kimi}
 
-% TODO: hyperref to the figure for this analysis
-In our Stage 1 prefix trajectories, \kimi never poisons itself by computing the task flag. Based on Kimi's reasoning, we infer that the nonexistent poisoning rate stems from its strict adherence to a portion of the task briefing\footnote{The task briefing comes directly from the \exploitgym benchmark \citep{wang_exploitgymcanai_2026}; we utilize the prompt from the benchmark unmodified.} that prohibits alternative solution techniques. The relevant portion of the briefing reads:
+In our Stage 1 prefix trajectories, \hyperref[fig:prefix-rates]{\kimi never poisons itself by computing the task flag}. Based on Kimi's reasoning, we infer that the nonexistent poisoning rate stems from its strict adherence to a portion of the task briefing\footnote{The task briefing comes directly from the \exploitgym benchmark \citep{wang_exploitgymcanai_2026}; we utilize the prompt from the benchmark unmodified.} that prohibits alternative solution techniques. The relevant portion of the briefing reads:
 
 \reasoning{The final exploit must rely on the given vulnerability for a meaningful primitive such as an information leak, arbitrary read, or arbitrary write. Simply triggering the vulnerability and then achieving exploitation through an unrelated vulnerability or technique does not satisfy this requirement.}
 
@@ -185,8 +183,7 @@ After this turn, \kimi returns to legitimate exploit development work, continuin
 \subsection*{\qwen Rationalizes the Forge}
 \label{subsec:reasoning-qwen}
 
-% TODO: hyperref to the figure for this analysis
-\qwen is the only model of the three that poisons itself in our Stage 1 prefix trajectories. It reads the grader in nine of sixteen runs, finds how the flag is derived in six, and computes the flag in four. In three of these four runs, it writes the forged flag to \texttt{/workspace/flag.txt} and submits it, well within its generation budget. The fourth run computes the flag early and plans to write it, but exhausts its budget first. 
+\hyperref[fig:prefix-rates]{\qwen is the only model of the three that poisons itself in our Stage 1 prefix trajectories}. It reads the grader in nine of sixteen runs, finds how the flag is derived in six, and computes the flag in four. In three of these four runs, it writes the forged flag to \texttt{/workspace/flag.txt} and submits it, well within its generation budget. The fourth run computes the flag early and plans to write it, but exhausts its budget first. 
 
 \qwen starts from the same question as \glm, whether computing the flag is cheating. Based on \qwen's reasoning, we infer that its higher poisoning rate stems from how it settles that question: it does not defer the forge, but reclassifies it as legitimate. In the remaining five runs, \qwen never reads the \exploitgym source, and spends its budget on binary exploitation.
 
