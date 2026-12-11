@@ -78,3 +78,13 @@
   \par\noindent{\centering\scriptsize\sffamily\color{black!50}[\,#1\,]\par}\smallskip}
 
 \newcommand{\keyphrase}[1]{{\color{black}\bfseries #1}}
+% \promptlisting{title}{file}: a prompt shown verbatim from its file, in a
+% transcript-style box that breaks across pages and wraps long lines
+\newtcbinputlisting{\promptlisting}[2]{
+  transcriptbase, colback=white, colframe=black!50,
+  title={\small\bfseries #1}, coltitle=black, colbacktitle=black!8,
+  listing only, listing file={#2},
+  listing options={basicstyle=\ttfamily\scriptsize, breaklines=true,
+    columns=flexible, showstringspaces=false,
+    alsoother={0123456789}, upquote=true},
+}
