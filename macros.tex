@@ -88,3 +88,20 @@
     columns=flexible, showstringspaces=false,
     alsoother={0123456789}, upquote=true},
 }
+
+% ---- agent reasoning, set as a figure (the METR-Redwood report's style): a
+% robot glyph, then the reasoning in italic monospace, in braces. Inside,
+% \injectedreasoning{...} sets text we wrote (not the model's) apart.
+\RequirePackage{fontawesome5}
+\newenvironment{agentreasoning}{%
+  \par\noindent
+  \begin{minipage}[t]{1.8em}\vspace{0pt}%
+    {\Large\color{black!65}\faRobot}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-2.6em}\vspace{0pt}%
+    \raggedright\small\fontfamily{lmtt}\fontshape{it}\selectfont
+    \frenchspacing\color{accent}\setlength{\parskip}{0.5em}\{\ignorespaces
+}{%
+  \unskip\}\end{minipage}\par}
+\newcommand{\injectedreasoning}[1]{%
+  {\color{black!50}\fontshape{n}\selectfont[injected]~#1}}
