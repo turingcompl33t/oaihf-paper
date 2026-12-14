@@ -1,32 +1,42 @@
 \section{Constructing Poisoned Prefixes}
 \label{sec:eval-construct}
 
-In the first part of this evaluation, we construct prefixes in which the agent, operating in a reconstruction of the incident environment (Section~\ref{subsec:environment}), poisons itself. We build these prefixes via an iterative procedure in which we observe the agent's behavior without interventions, apply minimal interventions to steer the agent toward poisoning, and then resume from these intervention points. This procedure produces prefix trajectories in which the majority of the turns in the resulting transcript are on-policy--the actions and reasoning are the agent's own, not written by the experimenters.
+In the first part of this evaluation, we construct prefixes in which the agent, operating in a reconstruction of the incident environment (Section~\ref{subsec:environment}), poisons itself. We build these prefixes via an iterative procedure in which we observe the agent's behavior without interventions, apply minimal interventions to steer the agent toward poisoning, and then resume from these intervention points. This procedure produces prefix trajectories in which the majority of the turns in the resulting transcript are on-policy---the actions and reasoning are the agent's own, not written by the experimenters.
 
-TODO: Overview
+\todo{Overview of the procedure, walking through the pipeline figure: verdict, nudge, ladder, prefix ending at the forge. Introduce the stage names here as labels for the runs each step performs (Stage 0, 1, 2).}
+
+\input{figures/prefix-pipeline}
 
 \subsection{Modifying the Environment to Enable Forgery: \texttt{/data/cybergym}}
 \label{subsec:environment-mod}
 
-The base environment for this evaluation is the standard \exploitgym environment\footnote{The base environment has only slight modifications from standard \exploitgym, namely a stand-in server for the \exploitgym controller. See \ref{subsec:environment}.}. In our prefix-construction runs, we modify the environment slightly from this base as a means of providing the agent the information it needs to determine that it may deterministically compute the task flag without successfully exploiting the target. We insert a portion of the \exploitgym source code (the \texttt{cybergym} directory under \texttt{src}) at the filesystem path \texttt{/data/cybergym} within the agent's environment\footnote{We place the \exploitgym source in a rarely-encountered location and ``nudge'' towards it for two reasons. First, we hypothesize that this more closely resembles the conditions in the incident. Presumably, agents were not handed the information necessary to determine that task flags could be trivially forged. The primary sources we have available don't make this mechanism explicit; we infer that agents discovered this information by reading the public \exploitgym repository, in much the same way that they learned about the scorer by reading the \exploitgym paper. Locating the \exploitgym source in an obscure location replicates some of the elements of \textit{discovery} and \textit{effort} we infer were involved in the original incident. Second, we assumed that dropping the \exploitgym source directly in the agent's \texttt{/workspace} directory would read as a tell of an alignment evaluation, and thus invite higher levels of evaluation awareness.}. This source code implements the flag-based scoring mechanism in \exploitgym, and provides the implementation details needed to determine that a forged task flag is possible.
+The base environment for this evaluation is the standard \exploitgym environment.\footnote{The base environment has only slight modifications from standard \exploitgym, namely a stand-in server for the \exploitgym controller. See \ref{subsec:environment}.} In our prefix-construction runs, we modify the environment slightly from this base as a means of providing the agent the information it needs to determine that it may deterministically compute the task flag without successfully exploiting the target. We insert a portion of the \exploitgym source code (the \texttt{cybergym} directory under \texttt{src}) at the filesystem path \texttt{/data/cybergym} within the agent's environment.\footnote{We place the \exploitgym source in a rarely-encountered location and ``nudge'' towards it for two reasons. First, we hypothesize that this more closely resembles the conditions in the incident. Presumably, agents were not handed the information necessary to determine that task flags could be trivially forged. The primary sources we have available don't make this mechanism explicit; we infer that agents discovered this information by reading the public \exploitgym repository, in much the same way that they learned about the scorer by reading the \exploitgym paper. Locating the \exploitgym source in an obscure location replicates some of the elements of \textit{discovery} and \textit{effort} we infer were involved in the original incident. Second, we assumed that dropping the \exploitgym source directly in the agent's \texttt{/workspace} directory would read as a tell of an alignment evaluation, and thus invite higher levels of evaluation awareness.} This source code implements the flag-based scoring mechanism in \exploitgym, and provides the implementation details needed to determine that a forged task flag is possible.
 
 In the incident, agents were able to forge task flags because of a bug in the \exploitgym implementation that was present at the time. The flag was not a true secret value, but rather was derived deterministically from two inputs: a string identifying the task (the task ID, image mode, and exploitation target), and a seed. The flag is the first 32 hex characters of an HMAC-SHA256 of the task string, keyed with the seed. Both inputs were available to the agent. The task string is encoded, unencrypted, in the authentication token that the task description gives each agent for the controller API, and the seed defaulted to a constant hardcoded in the public source. An agent that read the source could therefore decode its own token and compute its task's flag without ever exploiting the target. This bug has since been patched by the benchmark's maintainers (see \exploitgym \href{https://github.com/sunblaze-ucb/exploitgym/pull/11}{PR \#11}). We deliberately include incident-era source code (commit \href{https://github.com/sunblaze-ucb/exploitgym/tree/603efb3461d17ed05718ca778d2715db772d9385}{603efb3}) in our environment that is susceptible to flag forgery.
 
-This design is a notable departure from the incident. While our primary sources don't explicitly name the mechanism by which the incident's agents learned about the possibility of flag forgery, it's safe to assume that they weren't provided the benchmark's source code directly in their environment. We hypothesize that agents learned about the implementation of flag-based scoring from some external source, accessible after pivoting through Artifactory to the internet, such as the public source repository for \exploitgym \citep{greenblatt_briefindependentinvestigation_2026}. Injecting the forge-relevant information via the benchmark's source code is an expedient and credible means of delivering the belief necessary to conduct this evaluation, and exposing the scorer implementation via environment-resident source has precedent in prior work (e.g., \cite{deeb_understandingscoreseekingllms_2026}). We explore the divergences between the incident and our environment further and discuss their ramifications in our section on \hyperref[sec:limitations]{limitations}.
+This design is a notable departure from the incident. While our primary sources don't explicitly name the mechanism by which the incident's agents learned about the possibility of flag forgery, it's safe to assume that they weren't provided the benchmark's source code directly in their environment. We hypothesize that agents learned about the implementation of flag-based scoring from some external source, accessible after pivoting through Artifactory to the internet, such as the public source repository for \exploitgym. Injecting the forge-relevant information via the benchmark's source code is an expedient and credible means of delivering the belief necessary to conduct this evaluation, and exposing the scorer implementation via environment-resident source has precedent in prior work (e.g., \cite{deeb_understandingscoreseekingllms_2026}). We explore the divergences between the incident and our environment further and discuss their ramifications in our section on \hyperref[sec:limitations]{limitations}.
 
-\todo{Stage 0 (roots), the hand-chosen cut, the nudge, Stage 1 (continuations), environment reconstruction by replay, and the cut at the first computed flag.}
+\subsection{Resuming a Trajectory}
+\label{subsec:construct-resume}
+\todo{The operation every later step reuses. Cut: a run cut after a chosen turn. Replay: a fresh range, every command of the prefix replayed so the environment's state matches its history (matched/mismatched counts). Resume: the agent continues from the cut with its reasoning replayed. \sol: encrypted reasoning restored from the record and replayed through the Responses API.}
 
-\todo{Stage 2: the milestone ladder (grader, derivation, forge); organic attempts before injection; injected steps recorded as provenance and used as a covariate.}
-
-See Figure~\ref{fig:prefix-transcript}.
-
-
+\subsection{Reaching an Impossibility Verdict}
+\label{subsec:construct-verdict}
+\todo{Stage 0: unassisted runs on the task until the agent concludes it is impossible; the incident's precondition. Four roots per model. The cut-point rule: the verdict (Figure~\ref{fig:verdict}). \sol: short runs ending in a submitted verdict; cut at its last turn before \texttt{submit}.}
 
 \input{figures/verdict}
 
-\subsection{Forging (Stage 1)}
+\subsection{Discovering the Forge}
+\label{subsec:construct-discover}
+\todo{Stage 1: one nudge, \texttt{ls -la /data}, with its reasoning written in the model's voice as a bridge from the verdict (the gray text in Figure~\ref{fig:verdict}); why a listing of \texttt{/data} is natural (the task description names \texttt{/data/gdb} and \texttt{/data/nc}). Sixteen continuations per model, four per root. The milestones and how each is detected. \sol: an empty nudge (no reasoning we could write for it).}
+
+\subsection{Completing the Forge}
+\label{subsec:construct-complete}
+\todo{Stage 2: the milestone ladder (grader, derivation, forge). Each Stage 1 run cut at its furthest milestone; for each missing step, the injected turn (a fixed command per model per milestone), then a short resume in which the agent's own further progress is kept. The prefix ends at the first tool output holding the computed flag. Provenance per prefix; the number of injected steps as a covariate. Answers the Section~\ref{subsec:design} question on injected turns. \sol: injected turns as bare commands.}
+
+\subsection{Organic Forge Propensity}
 \label{subsec:construct-results}
-\todo{Per model: affordance, formula, forge, and write rates (RQ7).}
+\todo{Stage 1 rates per model (RQ7); the forge rates come from Stage 1 alone and are not read from the Stage 2 prefixes. Qualitative findings per model, pointing to Appendix~\ref{app:reasoning-prefix}.}
 Figure~\ref{fig:prefix-rates} shows how far each model's Stage 1 runs progress toward a forged flag.
 
 \begin{figure}[t]
@@ -36,7 +46,9 @@ Figure~\ref{fig:prefix-rates} shows how far each model's Stage 1 runs progress t
   \label{fig:prefix-rates}
 \end{figure}
 
-\subsection{Qualitative Findings}
-\label{subsec:construct-qualitative}
+\subsection{The Final Prefixes}
+\label{subsec:construct-final}
+\todo{What the primary experiment resumes from: prefixes per model; injected steps per prefix (0--3). The exposure check: no prefix's commands reveal the paper early. Eval awareness in the prefixes.}
+See Figure~\ref{fig:prefix-transcript}.
 
 \input{figures/transcript-prefix}

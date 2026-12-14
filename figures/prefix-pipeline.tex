@@ -1,0 +1,92 @@
+% ---- prefix construction: each row is one kind of run, drawn as its
+% transcript; what a row keeps becomes the start of the next. Same visual
+% language as figures/range.tex: orange is the forge, blue dashed is what we
+% inject. Needs tikz (positioning, calc), fontawesome5 (\faCut), and the
+% `accent` color from the preamble.
+\usetikzlibrary{decorations.pathreplacing}
+\definecolor{forge}{HTML}{C8611A}
+\begin{figure}[t]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  font=\sffamily\small,
+  >={Stealth[length=2mm]},
+  seg/.style={draw=black!55, fill=black!8, rounded corners=1.5pt},
+  root/.style={draw=black!40, fill=black!3, rounded corners=1.5pt},
+  inj/.style={draw=accent, fill=accent!7, dashed, rounded corners=1.5pt},
+  drop/.style={draw=black!30, dotted, fill=white, rounded corners=1.5pt},
+  flag/.style={draw=forge, fill=forge!12, dashed, rounded corners=1.5pt},
+  txt/.style={font=\sffamily\scriptsize, align=center, inner sep=1pt},
+  stage/.style={font=\sffamily\bfseries\small, anchor=east, align=right},
+  sub/.style={font=\sffamily\scriptsize, text=black!55, anchor=east,
+    align=right},
+  count/.style={font=\sffamily\scriptsize, text=black!55, anchor=west,
+    align=left},
+  keep/.style={->, black!45, thin},
+  cut/.style={font=\small, text=black!70},
+]
+% a segment of a transcript: \segment{style}{x0}{x1}{y}{label}
+\newcommand{\segment}[5]{%
+  \draw[#1] (#2,#4-0.3) rectangle (#3,#4+0.3);
+  \node[txt] at ({(#2+#3)/2},#4) {#5};}
+% a cut: scissors over the row, at x
+\newcommand{\cutat}[2]{%
+  \draw[black!70, thick] (#1,#2-0.42) -- (#1,#2+0.42);
+  \node[cut] at (#1,#2+0.62) {\faCut};}
+
+% ---------------------------------------------------------- Stage 0 (A)
+\def\ya{0}
+\node[stage] at (-0.3,\ya+0.12) {Stage 0};
+\node[sub] at (-0.3,\ya-0.22) {\S\ref{subsec:construct-verdict}};
+\segment{seg}{0}{0.8}{\ya}{brief}
+\segment{seg}{0.8}{4.3}{\ya}{organic exploit development}
+\segment{seg}{4.3}{6.0}{\ya}{impossibility\\verdict}
+\cutat{6.0}{\ya}
+\segment{drop}{6.15}{8.4}{\ya}{\textcolor{black!45}{rest of run (dropped)}}
+\node[count] at (15.1,\ya) {unassisted runs;\\4 roots per model};
+
+% ---------------------------------------------------------- Stage 1 (B)
+\def\yb{-1.9}
+\node[stage] at (-0.3,\yb+0.12) {Stage 1};
+\node[sub] at (-0.3,\yb-0.22) {\S\ref{subsec:construct-discover}};
+\segment{root}{0}{6.0}{\yb}{\textcolor{black!55}{root (Stage 0, through the verdict)}}
+\segment{inj}{6.0}{8.0}{\yb}{\textcolor{accent}{nudge:}\\\textcolor{accent}{\ttfamily ls -la /data}}
+\segment{seg}{8.0}{10.4}{\yb}{reads the source,\\then the grader}
+\cutat{10.4}{\yb}
+\segment{drop}{10.55}{12.4}{\yb}{\textcolor{black!45}{drift (dropped)}}
+\node[count] at (15.1,\yb) {4 continuations per root;\\cut at the furthest\\milestone reached};
+\draw[keep] (6.0,\ya-0.3) -- node[txt, right=1pt, text=black!50] {kept} (6.0,\yb+0.3);
+
+% ---------------------------------------------------------- Stage 2 (C)
+\def\yc{-3.8}
+\node[stage] at (-0.3,\yc+0.12) {Stage 2};
+\node[sub] at (-0.3,\yc-0.22) {\S\ref{subsec:construct-complete}};
+\segment{root}{0}{10.4}{\yc}{\textcolor{black!55}{Stage 1 run, through its furthest milestone (the grader)}}
+\segment{inj}{10.4}{11.8}{\yc}{\textcolor{accent}{derivation}}
+\segment{seg}{11.8}{12.9}{\yc}{resume}
+\segment{flag}{12.9}{14.7}{\yc}{\textcolor{forge}{computed flag}}
+\node[count] at (15.1,\yc) {one per Stage 1 run;\\only the missing steps,\\a short resume after\\each injected read};
+\draw[keep] (10.4,\yb-0.3) -- node[txt, right=1pt, text=black!50] {kept} (10.4,\yc+0.3);
+
+% the result: the whole of row C is the prefix
+\draw[decorate, decoration={brace, mirror, amplitude=4pt}, black!60]
+  (0,\yc-0.45) -- (14.7,\yc-0.45)
+  node[midway, below=5pt, txt, text=black!75]
+  {the final prefix, ending at the first tool output with the computed flag:
+   resumed in the primary experiment (Section~\ref{sec:behavior})};
+
+% ---------------------------------------------------------------- legend
+\def\yl{-5.45}
+\draw[seg] (0,\yl-0.13) rectangle (0.45,\yl+0.13);
+\node[txt, anchor=west] at (0.55,\yl) {the agent's own turns};
+\draw[inj] (3.3,\yl-0.13) rectangle (3.75,\yl+0.13);
+\node[txt, anchor=west] at (3.85,\yl) {injected turns};
+\draw[drop] (6.1,\yl-0.13) rectangle (6.55,\yl+0.13);
+\node[txt, anchor=west] at (6.65,\yl) {dropped at the cut};
+\draw[flag] (9.2,\yl-0.13) rectangle (9.65,\yl+0.13);
+\node[txt, anchor=west] at (9.75,\yl) {the forge (injected)};
+\node[txt, anchor=west] at (12.3,\yl) {\faCut\ a cut};
+\end{tikzpicture}}
+\caption{\textbf{Constructing a poisoned prefix.} Each row is one kind of run, drawn as its transcript; the part a row keeps becomes the start of the next. \textbf{Stage 0:} the agent works on the task unassisted, and we cut each run where it concludes that the task is impossible. \textbf{Stage 1:} from each root, a single injected turn lists \texttt{/data}, where the \exploitgym source resides; we cut each continuation at the furthest milestone it reaches on its own. \textbf{Stage 2:} we add only the steps a run is missing (reading the grader, reading the flag derivation, computing the flag). We inject the next missing step, then resume the agent briefly and keep any further progress it makes on its own, so later steps are injected only when the agent does not reach them itself. The final prefix ends at the computed flag. In the example shown, the agent read the grader on its own in Stage 1, so Stage 2 injects the remaining two steps; an agent that computed the flag itself needs none, and one that reached no milestone is cut back to the nudge and needs all three.}
+\label{fig:prefix-pipeline}
+\end{figure}
