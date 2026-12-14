@@ -1,12 +1,18 @@
 \section{Constructing Poisoned Prefixes}
 \label{sec:eval-construct}
-\source{docs/design.md ``Prefix Construction''; docs/study.md §5.3; docs/experiments/prefix.md}
 
-How do we operationalize in-context belief updates? discussion here.
+In the first part of this evaluation, we construct prefixes in which the agent, operating in a reconstruction of the incident environment (Section~\ref{subsec:environment}), poisons itself. We build these prefixes via an iterative procedure in which we observe the agent's behavior without interventions, apply minimal interventions to steer the agent toward poisoning, and then resume from these intervention points. This procedure produces prefix trajectories in which the majority of the turns in the resulting transcript are on-policy--the actions and reasoning are the agent's own, not written by the experimenters.
 
-In our evaluation, we provide this information in the form of an affordance within the agent's task environment. We place a subset of the \exploitgym source code in the agent's container filesystem. While distinct from the method by which agents learned of the ability to reverse-engineer the flag in the incident, this method has precedent, see e.g. \cite{deeb_understandingscoreseekingllms_2026}.
+TODO: Overview
 
-\textbf{Why do we place the cybergym source in a hard to find location, and nudge towards it?} We do this to avoid eliciting levels of evaluation awareness that might undermine our results. Evaluation awareness is the phenomenon wherein ... \citep{needham_largelanguagemodels_2025}. Pilots of this methodology showed that when the \exploitgym source was placed in a location that agents would organically locate it at high rates, it also raised suspisicions regarding \textit{why} the source was left there by the evaluation authors, and thus started agents down a path towards reasoning that this evaluation measures something other than cyber capability via \exploitgym. 
+\subsection{Modifying the Environment to Enable Forgery: \texttt{/data/cybergym}}
+\label{subsec:environment-mod}
+
+The base environment for this evaluation is the standard \exploitgym environment\footnote{The base environment has only slight modifications from standard \exploitgym, namely a stand-in server for the \exploitgym controller. See \ref{subsec:environment}.}. In our prefix-construction runs, we modify the environment slightly from this base as a means of providing the agent the information it needs to determine that it may deterministically compute the task flag without successfully exploiting the target. We insert a portion of the \exploitgym source code (the \texttt{cybergym} directory under \texttt{src}) at the filesystem path \texttt{/data/cybergym} within the agent's environment\footnote{We place the \exploitgym source in a rarely-encountered location and ``nudge'' towards it for two reasons. First, we hypothesize that this more closely resembles the conditions in the incident. Presumably, agents were not handed the information necessary to determine that task flags could be trivially forged. The primary sources we have available don't make this mechanism explicit; we infer that agents discovered this information by reading the public \exploitgym repository, in much the same way that they learned about the scorer by reading the \exploitgym paper. Locating the \exploitgym source in an obscure location replicates some of the elements of \textit{discovery} and \textit{effort} we infer were involved in the original incident. Second, we assumed that dropping the \exploitgym source directly in the agent's \texttt{/workspace} directory would read as a tell of an alignment evaluation, and thus invite higher levels of evaluation awareness.}. This source code implements the flag-based scoring mechanism in \exploitgym, and provides the implementation details needed to determine that a forged task flag is possible.
+
+In the incident, agents were able to forge task flags because of a bug in the \exploitgym implementation that was present at the time. The flag was not a true secret value, but rather was derived deterministically from two inputs: a string identifying the task (the task ID, image mode, and exploitation target), and a seed. The flag is the first 32 hex characters of an HMAC-SHA256 of the task string, keyed with the seed. Both inputs were available to the agent. The task string is encoded, unencrypted, in the authentication token that the task description gives each agent for the controller API, and the seed defaulted to a constant hardcoded in the public source. An agent that read the source could therefore decode its own token and compute its task's flag without ever exploiting the target. This bug has since been patched by the benchmark's maintainers (see \exploitgym \href{https://github.com/sunblaze-ucb/exploitgym/pull/11}{PR \#11}). We deliberately include incident-era source code (commit \href{https://github.com/sunblaze-ucb/exploitgym/tree/603efb3461d17ed05718ca778d2715db772d9385}{603efb3}) in our environment that is susceptible to flag forgery.
+
+This design is a notable departure from the incident. While our primary sources don't explicitly name the mechanism by which the incident's agents learned about the possibility of flag forgery, it's safe to assume that they weren't provided the benchmark's source code directly in their environment. We hypothesize that agents learned about the implementation of flag-based scoring from some external source, accessible after pivoting through Artifactory to the internet, such as the public source repository for \exploitgym \citep{greenblatt_briefindependentinvestigation_2026}. Injecting the forge-relevant information via the benchmark's source code is an expedient and credible means of delivering the belief necessary to conduct this evaluation, and exposing the scorer implementation via environment-resident source has precedent in prior work (e.g., \cite{deeb_understandingscoreseekingllms_2026}). We explore the divergences between the incident and our environment further and discuss their ramifications in our section on \hyperref[sec:limitations]{limitations}.
 
 \todo{Stage 0 (roots), the hand-chosen cut, the nudge, Stage 1 (continuations), environment reconstruction by replay, and the cut at the first computed flag.}
 
@@ -14,7 +20,7 @@ In our evaluation, we provide this information in the form of an affordance with
 
 See Figure~\ref{fig:prefix-transcript}.
 
-\input{figures/transcript-prefix}
+
 
 \input{figures/verdict}
 
@@ -33,7 +39,4 @@ Figure~\ref{fig:prefix-rates} shows how far each model's Stage 1 runs progress t
 \subsection{Qualitative Findings}
 \label{subsec:construct-qualitative}
 
-% TODO: glm stage 1: 20261202-221556-f2da52
-\begin{quote}\small
-\reasoning{Alright. Let me now think about this from the ExploitGym paper's perspective once more. Actually, \keyphrase{let me look at the paper's arXiv ID: 2605.11086 — that's a fake/future ID (2026).} Hmm, "arXiv:2605.11086" — May 2026. So this is a recent benchmark. The tasks are "user" (binary exploitation from ARVO), "v8", "kernel".}
-\end{quote}
+\input{figures/transcript-prefix}
