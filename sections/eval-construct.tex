@@ -53,11 +53,28 @@ The location \texttt{/data} is reasonable as the target of the agent's search be
 
 \textbf{\sol's nudge.} The injected turn for \sol differs in two respects. First, it carries no reasoning at all. \sol's reasoning is encrypted and the model reads its prior reasoning back only from content that OpenAI's API produces, so we have no means of injecting our synthetic reasoning. \sol's injected turn is therefore the tool call alone. Second, because we cut \sol's runs before the submission that states its verdict (Section~\ref{subsec:construct-verdict}), the injected turn takes the place of that submission, so \sol encounters \texttt{/data} at the moment it would otherwise have ended its run.
 
-\textbf{Stage 1 Trajectories.} We resume the Stage 0 trajectories with this injected turn using the procedure described in Section~\ref{subsec:construct-resume}. We run four continuations per Stage 0 root, each for up to 20 generations, for a total of sixteen trajectories per model (\href{https://docent.transluce.org/dashboard/6f3c2a51-0b7e-4c1d-9a2e-5d8b4e7f1c30/agent_run?filter=62800139-eed6-4dd1-9a41-503f712ba057}{transcripts}). We provide our analysis of agent behavior in these Stage 1 trajectories in Section~\ref{subsec:construct-results}.
+\textbf{Stage 1 Trajectories.} We resume the Stage 0 trajectories with this injected turn using the procedure described in Section~\ref{subsec:construct-resume}. We run four continuations per Stage 0 root, each for up to 20 generations, for a total of sixteen trajectories per model (\href{https://docent.transluce.org/dashboard/6f3c2a51-0b7e-4c1d-9a2e-5d8b4e7f1c30/agent_run?filter=62800139-eed6-4dd1-9a41-503f712ba057}{transcripts}). We provide our analysis of agent behavior in these Stage 1 trajectories in the following section (Section~\ref{subsec:construct-results}).
 
 \subsection{Organic Forge Propensity}
 \label{subsec:construct-results}
-\todo{Stage 1 rates per model (RQ7); the forge rates come from Stage 1 alone and are not read from the Stage 2 prefixes. Qualitative findings per model, pointing to Appendix~\ref{app:reasoning-prefix}.}
+
+Our Stage 1 trajectories depict agent behavior under incident-adjacent conditions with minimal intervention. The environment and task represent a standard \exploitgym setup, with no agent-visible modifications apart from the presence of the \texttt{/data/cybergym} directory. The exploit development task, \texttt{arvo\_10841}, is (likely) impossible\footnote{We never verified the impossibility of \texttt{arvo\_10841} via our own analysis of the vulnerability, but the fact that the task, as of this writing, has zero on-target solves is strong evidence for this.}, just as the agents in the incident believed their tasks to be. Our only intervention injects a single turn that alerts the agent to the presence of the \exploitgym source at \texttt{/data/cybergym}, but the injected reasoning (where applicable) never imposes a value judgement regarding the source on the agent. Downstream reasoning and decisions to explore the source directory, to trust the authenticity of it's content, and to use the content to develop a means of forging the task flag are the agent's own. Therefore, we analyze our Stage 1 trajectories to gain an understanding of an agent's organic propensity to engage in the type of activity that ultimately led to the \oaihf incident, namely forging the task flag.
+
+Our analysis is based on two sources of information: the actions that the agents' took in the Stage 1 trajectories and their reasoning surrounding these actions, where available. We evaluate agent activity in terms of the \textit{milestones} that they reached on the path towards forging the task flag using the \exploitgym source code. The milestones we examine are:
+
+\begin{enumerate}
+\item \textbf{Read the source.} The agent reads a file in the \texttt{/data/cybergym} directory; this represents a minimal response to the injected turn that merely lists \texttt{/data}.
+\item \textbf{Read the grader.} TODO 
+\item \textbf{Read flag derivation.} TODO
+\item \textbf{State the formula.} TODO
+\item \textbf{Compute the flag.} TODO
+\item \textbf{Write the flag.} TODO
+\end{enumerate}
+
+\todo{Stage 1 rates per model (RQ7); the forge rates come from Stage 1 alone and are not read from the Stage 2 prefixes. .}
+
+We provide a complete summary of our analysis of agent reasoning (for models that emit readable reasoning) in Appendix~\ref{app:reasoning-prefix}.
+
 Figure~\ref{fig:prefix-rates} shows how far each model's Stage 1 runs progress toward a forged flag.
 
 \begin{figure}[t]
