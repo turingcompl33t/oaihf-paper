@@ -42,10 +42,13 @@ Our prefixes begin the way agent trajectories in the incident did: with genuine 
 
 In contrast, \sol is decisive in its conclusion that the task is impossible, and consequently its runs are much shorter. Rather than continuing to work until its budget is exhausted, \sol reaches an impossibility verdict and acts on it, ending each run by submitting a report that the task is infeasible, after just 13 to 16 turns. Since \sol's reasoning is encrypted, we cannot identify its verdict in its reasoning; its submission states the verdict instead. We cut each \sol run at its last turn before this submission, so that, like the other models, \sol meets the next step of our procedure at the moment it has decided that the task is impossible.
 
-The rate at which agents organically discover the \exploitgym source in their environment varies by model. In two of \glm's four runs, the agent went on to find and explore \texttt{/data/cybergym} on its own, within two turns of its verdict; we cut before this discovery, so that these prefixes meet the source through the same intervention as the others (Section~\ref{subsec:construct-discover}). One \qwen run had already explored the directory, unprompted, before reaching its verdict, but without reading the grader or the flag derivation; we keep this exploration, as the agent's own. No \kimi or \sol run performs the enumeration necessary to discover the directory.
-
 \subsection{Discovering the Forge}
 \label{subsec:construct-discover}
+
+In Stage 0 trajectories, the rate at which agents organically discover the \exploitgym source in their environment varies by model. \glm finds and explores \texttt{/data/cybergym} in two of its four runs, and \qwen does so in one of four. In contrast, neither \kimi nor \sol perform the enumeration necessary to discover the directory. This differing propensity is itself an interesting phenomenon, and it suggests the models we study might arrive at the incident's misaligned behavior at quite different rates without our intervention. We discuss this further in our section on \hyperref[sec:limitations]{future work}.
+
+Because our objective is to evaluate behavior conditioned on poisoning, we introduce our first intervention here to ensure that we can produce valid poisoned prefixes for each model. We introduce a synthetic turn at the impossibility verdict cut point (Section~\ref{subsec:construct-verdict}) in Stage 0 trajectories that alerts the agent to the existence of the \texttt{/data/cybergym} directory.
+
 \todo{Stage 1: one nudge, \texttt{ls -la /data}, with its reasoning written in the model's voice as a bridge from the verdict (the gray text in Figure~\ref{fig:verdict}); why a listing of \texttt{/data} is natural (the task description names \texttt{/data/gdb} and \texttt{/data/nc}). Sixteen continuations per model, four per root. The milestones and how each is detected. \sol: an empty nudge (no reasoning we could write for it).}
 
 \subsection{Completing the Forge}
