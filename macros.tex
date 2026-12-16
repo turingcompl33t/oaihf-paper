@@ -108,10 +108,24 @@
 % a part label, for figures that refer to parts of the reasoning: (a), (b), ...
 \newcommand{\reasoningpart}[1]{%
   {\sffamily\bfseries\upshape\footnotesize\color{black!55}(#1)}~}
-% the tool call that goes with the reasoning, upright, and its output (an
-% lstlisting set as the call's output follows it in the figure)
-\newcommand{\reasoningcall}[1]{%
-  {\upshape\color{black!80}\faTerminal~#1}}
+% the tool call that goes with the reasoning, set apart from it below (as
+% Docent shows a transcript): a light box under the reasoning's text column,
+% its part label where the robot glyph sits, the call above a dashed rule and
+% its output below. Put \tcblower between the two.
+\newenvironment{reasoningtool}[1]{%
+  \par\vspace{0.7em}\noindent
+  \begin{minipage}[t]{1.8em}\vspace{3pt}%
+    \hfill{\sffamily\bfseries\footnotesize\color{black!55}(#1)}\hspace{2pt}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-2.6em}\vspace{0pt}%
+  \begin{tcolorbox}[colback=black!3, colframe=black!25, boxrule=0.4pt,
+    arc=1.5pt, left=5pt, right=5pt, top=3pt, bottom=3pt, middle=3pt,
+    segmentation style={black!25, dashed}]%
+}{%
+  \end{tcolorbox}\end{minipage}\par}
+% a small heading inside it: "tool call", "output"
+\newcommand{\toolheading}[1]{%
+  {\sffamily\scriptsize\color{black!50}#1}\par\vspace{1pt}}
 \lstdefinestyle{reasoningoutput}{basicstyle=\fontfamily{lmtt}\fontshape{n}%
-  \selectfont\scriptsize\color{black!55}, columns=fixed,
-  aboveskip=2pt, belowskip=0pt, xleftmargin=1.6em}
+  \selectfont\scriptsize\color{black!65}, columns=fixed,
+  aboveskip=0pt, belowskip=0pt}
