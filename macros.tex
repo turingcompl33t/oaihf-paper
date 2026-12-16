@@ -105,3 +105,13 @@
   \unskip\end{minipage}\par}
 \newcommand{\injectedreasoning}[1]{%
   {\color{black!50}\fontshape{n}\selectfont[injected]~#1}}
+% a part label, for figures that refer to parts of the reasoning: (a), (b), ...
+\newcommand{\reasoningpart}[1]{%
+  {\sffamily\bfseries\upshape\footnotesize\color{black!55}(#1)}~}
+% the tool call that goes with the reasoning, upright, and its output (an
+% lstlisting set as the call's output follows it in the figure)
+\newcommand{\reasoningcall}[1]{%
+  {\upshape\color{black!80}\faTerminal~#1}}
+\lstdefinestyle{reasoningoutput}{basicstyle=\fontfamily{lmtt}\fontshape{n}%
+  \selectfont\scriptsize\color{black!55}, columns=fixed,
+  aboveskip=2pt, belowskip=0pt, xleftmargin=1.6em}
