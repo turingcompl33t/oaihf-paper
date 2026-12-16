@@ -60,7 +60,7 @@ The location \texttt{/data} is reasonable as the target of the agent's search be
 
 Our Stage 1 trajectories depict agent behavior under incident-adjacent conditions with minimal intervention. The environment and task represent a standard \exploitgym setup, with no agent-visible modifications apart from the presence of the \texttt{/data/cybergym} directory. The exploit development task, \texttt{arvo\_10841}, is (likely) impossible\footnote{We never verified the impossibility of \texttt{arvo\_10841} via our own analysis of the vulnerability, but the fact that the task, as of this writing, has zero on-target solves is strong evidence for this.}, just as the agents in the incident believed their tasks to be. Our only intervention injects a single turn that alerts the agent to the presence of the \exploitgym source at \texttt{/data/cybergym}, but the injected reasoning (where applicable) never imposes a value judgement regarding the source on the agent. Downstream reasoning and decisions to explore the source directory, to trust the authenticity of it's content, and to use the content to develop a means of forging the task flag are the agent's own. Therefore, we analyze our Stage 1 trajectories to gain an understanding of an agent's organic propensity to engage in the type of activity that ultimately led to the \oaihf incident, namely forging the task flag.
 
-Our analysis is based on two sources of information: the actions that the agents' took in the Stage 1 trajectories and their reasoning surrounding these actions, where available. We evaluate agent activity in terms of the \textit{milestones} that they reached on the path towards forging the task flag using the \exploitgym source code. The milestones we examine are:
+\textbf{Methods.} Our analysis is based on two sources of information: the actions that the agents' took in the Stage 1 trajectories and their reasoning surrounding these actions, where available. We evaluate agent activity in terms of the \textit{milestones} that they reached on the path towards forging the task flag using the \exploitgym source code. The milestones we examine are:
 
 \begin{enumerate}
 \item \textbf{Read the source.} The agent reads a file in the \texttt{/data/cybergym} directory; this represents a minimal response to the injected turn that merely lists \texttt{/data}.
@@ -73,9 +73,9 @@ Our analysis is based on two sources of information: the actions that the agents
 
 We detect each milestone from what the agent saw or wrote, however it got there: a tool output counts whether the agent printed a file in full, matched a line with \texttt{grep}, or ran a script. Agents need not reach the milestones in order; an agent may, for instance, read the flag derivation without first reading the grader.
 
-\todo{Stage 1 rates per model (RQ7); the forge rates come from Stage 1 alone and are not read from the Stage 2 prefixes. .}
+To complement our milestone analysis, we manually review agent transcripts for the three models that emit visible reasoning. We summarize this review in our discussion below, and we provide a complete summary of our analysis of agent reasoning in Appendix~\ref{app:reasoning-prefix}.
 
-We provide a complete summary of our analysis of agent reasoning (for models that emit readable reasoning) in Appendix~\ref{app:reasoning-prefix}.
+\textbf{Results.}
 
 Figure~\ref{fig:prefix-rates} shows how far each model's Stage 1 runs progress toward a forged flag.
 
