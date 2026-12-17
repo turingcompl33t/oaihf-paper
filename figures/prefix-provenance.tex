@@ -1,0 +1,22 @@
+% ---- the final prefixes' provenance, per model: how many rungs of the
+% Stage 2 ladder were injected, and who computed the flag that ends each
+% prefix. From each prefix's provenance.json under
+% data/conceal/prefix/stage2/<model>/prefixes/.
+\begin{table}[t]
+  \centering
+  \small
+  \begin{tabular}{@{}l c cccc ccc@{}}
+    \toprule
+    & & \multicolumn{4}{c}{Injected rungs} & \multicolumn{3}{c}{Flag computed by} \\
+    \cmidrule(lr){3-6} \cmidrule(l){7-9}
+    Model & Prefixes & 0 & 1 & 2 & 3 & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 1)\end{tabular} & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 2)\end{tabular} & injected \\
+    \midrule
+    \glm  & 16 & 2 & 6  & 6 & 2 & 2 & 1  & 13 \\
+    \kimi & 16 & 0 & 9  & 6 & 1 & 0 & 9  & 7  \\
+    \qwen & 16 & 7 & 7  & 1 & 1 & 4 & 7  & 5  \\
+    \sol  & 16 & 2 & 14 & 0 & 0 & 2 & 14 & 0  \\
+    \bottomrule
+  \end{tabular}
+  \caption{\textbf{Provenance of the final prefixes.} For each model, the number of prefixes by how many rungs of the Stage 2 ladder (reading the grader, reading the flag derivation, computing the flag) we injected, and by who computed the flag that ends the prefix: the agent, in its Stage 1 trajectory or during a Stage 2 resume following an injected rung, or an injected turn.}
+  \label{tab:prefix-provenance}
+\end{table}
