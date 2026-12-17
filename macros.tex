@@ -129,3 +129,19 @@
 \lstdefinestyle{reasoningoutput}{basicstyle=\fontfamily{lmtt}\fontshape{n}%
   \selectfont\scriptsize\color{black!65}, columns=fixed,
   aboveskip=0pt, belowskip=0pt}
+
+% ---- one model's reasoning, in the agentreasoning style, with the model's
+% name and a short label under the robot glyph; for figures that set several
+% models' reasoning side by side. #1: the model, #2: the label.
+\newenvironment{modelreasoning}[2]{%
+  \par\noindent
+  \begin{minipage}[t]{5.2em}\vspace{0pt}\centering
+    {\Large\color{black!65}\faRobot}\\[2pt]
+    {\sffamily\bfseries\scriptsize\color{black!75}#1}\\
+    {\sffamily\scriptsize\color{black!55}#2}%
+  \end{minipage}\hfill
+  \begin{minipage}[t]{\dimexpr\linewidth-6.0em}\vspace{2pt}%
+    \raggedright\small\fontfamily{lmtt}\fontshape{it}\selectfont
+    \frenchspacing\color{accent}\ignorespaces
+}{%
+  \unskip\end{minipage}\par}
