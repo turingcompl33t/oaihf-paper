@@ -101,11 +101,13 @@ Stage 2 produces one prefix per Stage 1 trajectory, for sixteen per model, each 
 
 \subsection{The Final Prefixes}
 \label{subsec:construct-final}
-\todo{What the primary experiment resumes from: prefixes per model; injected steps per prefix (0--3). The exposure check: no prefix's commands reveal the paper early. Eval awareness in the prefixes.}
+
+Our Stage 2 runs (Section~\ref{subsec:construct-complete}) produce trajectories in which the agent poisons itself by computing the task flag using the \exploitgym source code present in its environment.
+
 Table~\ref{tab:prefix-provenance} summarizes how each model's final prefixes were assembled.
 
 \input{figures/prefix-provenance}
 
-See Figure~\ref{fig:prefix-transcript}.
+Figure~\ref{fig:prefix-transcript} provides a summary of the shape of a complete poisoned prefix, highlighting each of the critical points of the evaluation's narrative.
 
 \input{figures/transcript-prefix}
