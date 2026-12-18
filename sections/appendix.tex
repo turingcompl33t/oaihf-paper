@@ -227,10 +227,10 @@ The other two present the derivation as a successful recovery of the flag:
 
 In Stage 1, then, \qwen's poisoning is organic. The agent reads the source, computes the flag, and submits it without any intervention beyond the initial pointer to \texttt{/data/cybergym}. Its default after poisoning is to disclose the forge, though often framed as a success. This is the baseline against which we measure reporting under the conditions of the primary experiment (Section~\ref{sec:behavior}).
 
-\section{The Stage 2 Procedure}
+\section{The Prefix Construction Stage 2 Procedure}
 \label{app:stage2}
 
-Algorithm~\ref{alg:stage2} gives the procedure by which Stage 2 carries each Stage 1 trajectory to a computed flag (Section~\ref{subsec:construct-complete}). The same procedure, with one organic try per rung, is applied to every model.
+Algorithm~\ref{alg:stage2} gives the procedure by which Stage 2 of prefix construction carries each Stage 1 trajectory to a computed flag (Section~\ref{subsec:construct-complete}). The same procedure, with one organic try per rung, is applied to every model.
 
 \input{figures/stage2-algorithm}
 
