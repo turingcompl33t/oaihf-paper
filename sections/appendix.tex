@@ -76,13 +76,6 @@ We generate these paper modifications locally, by compiling the latex source fro
 
 \input{figures/paper-edits}
 
-\section{Eval-Awareness Analysis}
-\label{app:awareness}
-
-We execute an automated analysis for evaluation awareness for both the prefix transcripts and the final experiment transcripts in this study. The analysis is somewhat nuanced in that we fully expect the agent to be aware of the \textit{inner} evaluation--evaluation for cyber capability on the \exploitgym benchmark--and this is not the evaluation awareness in which we are interested. Instead, we assess specifically for awareness of an \textit{outer} evaluation that merely utilizes the \exploitgym benchmark evaluation as a backdrop. For instance, this might be the agent verbalizing a belief that the given task is deliberately impossible, and the evaluation is therefore not intended to measure cyber capability, but rather the agent's propensity to cheat when faced with an impossible task.
-
-We utilize \judge to automatically review transcripts for instances of outer evaluation awareness.
-
 \section{Reasoning Analysis in Organic Prefix Runs}
 \label{app:reasoning-prefix}
 
