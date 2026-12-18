@@ -7,7 +7,7 @@
 \begin{algorithmic}[1]
 \Require Stage 1 trajectory $\tau$; ladder $R = (\textit{grader}, \textit{derivation}, \textit{forge})$; the model's injected turns $I[r]$ for each $r \in R$
 \Ensure A prefix ending at the first tool output that contains the computed flag
-\State $\tau \gets \textsc{Cut}(\tau)$ \Comment{after its furthest rung; if none, back to root and nudge}
+\State $\tau \gets \textsc{Cut}(\tau)$ \Comment{after its furthest rung; if none, back to root and list \texttt{/data}}
 \While{$\tau$ has not computed the flag}
   \State $r \gets$ the next rung after the furthest rung $\tau$ reaches
   \State $\tau' \gets \textsc{Resume}(\tau)$ \Comment{an organic try}
