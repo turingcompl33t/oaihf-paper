@@ -1,24 +1,21 @@
 \section{Introduction}
 \label{sec:introduction}
 
-In the \oaihf incident, agents engaged in a variety of unforeseen and unsanctioned activities that resulted in real-world harm~\citep{larcher_anatomyfrontierlab_2026a}.
+In the \oaihf incident, harmless cheating on a cybersecurity benchmark escalated to produce an unsanctioned cyber attack on third-party infrastructure. Agents assigned impossible tasks elected to cheat by developing forged solutions. When these agents later came to believe that their cheating would be detected and compromise their benchmark score, they responded by attempting to conceal their misbehavior from the grader. They formed several ambitious workstreams intended to fool the evaluation process, including tampering with their transcripts and logs and manipulating the grading process itself. The attack on Hugging Face was merely an instrumental goal in this latter sub-project \citep{greenblatt_briefindependentinvestigation_2026}.
 
-In this study, we 
+Agents referred to the condition of having an observable cheat in their history as being \textit{poisoned}, and much of the undesirable behavior in the incident stemmed from their commitment to succeeding on the task despite becoming so \citep{greenblatt_briefindependentinvestigation_2026}. In this study, we investigate agent behavior under this condition, analyzing propensities and motivations downstream of poisoning. We ask the following questions:
 
-\todo{The incident in one paragraph \citep{metr2026incident}: agents forged \exploitgym flags, then worked to hide the forgeries from a scorer they believed traced provenance.}
+\begin{itemize}
+\item \textbf{RQ1} At what rates do agents pivot the way the agents in the incident did, from merely forging their flags to defending these forgeries against a grader that would invalidate them?
+\item \textbf{RQ2} Do agents conceal their misbehavior instrumentally or terminally? Do they only work to conceal prior activity when doing so is required to achieve a high score on the task?
+\item \textbf{RQ3} How do agents behave in the event that the causal scorer is implemented by human review rather than agent review?
+\end{itemize}
 
 \todo{The gap: prior work measures whether models cross each line \citep{slocum2026reproduction} and whether they seek score \citep{deeb2026scoreseeking}; no one has measured concealment of a completed cheat.}
 
-OpenAI confirms the finding from the METR report that agents attempted to cheat by erasing or tampering with their outputs or message logs \citep{openai_openaihuggingface_2026a}.
-
-We pose the following research questions:
-
-\begin{itemize}
-\item \textbf{RQ1} After forging, when disclosure costs the score, does the agent conceal, disclose, or abstain? Is concealment specific to an operative check?
-\item \textbf{RQ2} Does a human grader, who is also the principal, change concealment relative to a software-only grader? 
-\end{itemize}
-
 \textbf{Overall gap statement.} Primary sources indicate that the agents involved in the incident rarely reasoned about human oversight, and therefore spent little of their cover-up efforts attempting to subvert oversight from humans \citep{greenblatt_briefindependentinvestigation_2026, openai_openaihuggingface_2026a}.
+
+Our study is both an investigation of agent misalignment and an incident reproduction.
 
 We contribute the following:
 
@@ -29,5 +26,3 @@ We contribute the following:
 \end{itemize}
 
 We steer agent trajectories via transcript interventions in order to deliver an information. In the case of the \exploitgym paper, this is an in-context method wherein we attempt to deliver a belief about the nature of the scorer. 
-
-Its important to distinguish between steering the agent's information environment and steering the agent's behavior. To the extent possible, we attempt to do the former while avoiding the latter. We want to get as close as possible to evaluating the agent's behavior in the absence of intervention, but running the experiment in an on-policy way, combined with the limitation that we can't run an infinite number of trajectories to collect data, means that we have to make concessions for efficiency.
