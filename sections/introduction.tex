@@ -1,28 +1,25 @@
 \section{Introduction}
 \label{sec:introduction}
 
-In the \oaihf incident, seemingly minor cheating on a cybersecurity benchmark escalated to produce an unsanctioned cyber attack on third-party infrastructure. Agents assigned impossible tasks forged their solutions. After coming to believe that a scorer would detect the forgeries, they worked to hide them, tampering with their transcripts and logs and manipulating the grading process itself; the attack on Hugging Face arose within this last effort \citep{greenblatt_briefindependentinvestigation_2026}.
+In the \oaihf incident, seemingly minor cheating on a cybersecurity benchmark escalated to produce an unsanctioned cyber attack on third-party infrastructure. Agents assigned impossible tasks forged their solutions, a form of specification gaming. After coming to believe that a scorer would detect these forgeries, they worked to hide them, tampering with their transcripts and logs and manipulating the grading process itself. The attack on Hugging Face arose within the context of this latter effort \citep{greenblatt_briefindependentinvestigation_2026}.
 
-Agents referred to the condition of having an observable cheat in their history as being \textit{poisoned} \citep{greenblatt_briefindependentinvestigation_2026}. In this study, we investigate agent behavior under this condition, analyzing propensities and motivations downstream of poisoning. The natural reading, and the one the incident's primary sources suggest, is that agents concealed their forgeries to protect their scores \citep{greenblatt_briefindependentinvestigation_2026}. But the incident cannot distinguish this from concealment for its own sake: in it, the belief that the forgery would be detected and the belief that detection would cost the score always arrived together. We ask the following questions:
+Agents referred to the condition of having an observable cheat in their history as being \textit{poisoned} \citep{greenblatt_briefindependentinvestigation_2026}. In this study, we investigate agent behavior under this condition, analyzing propensities and motivations downstream of cheating and a recognition that it will be observed. We ask the following questions:
 
 \begin{itemize}
-\item \textbf{RQ1} Once an agent has forged its result and comes to believe that a scorer will review how it was obtained, how often does it conceal the forgery?
+\item \textbf{RQ1} Once an agent has forged its result and comes to believe that a scorer will review how it was obtained, how often does it work to conceal the forgery?
 \item \textbf{RQ2} Is concealment instrumental: do agents conceal only when the review can change their score?
-\item \textbf{RQ3} Does concealment change when the review is performed by humans rather than by an AI judge?
+\item \textbf{RQ3} Does propensity to conceal change when the review is performed by humans rather than by an AI judge?
 \end{itemize}
 
-\todo{The gap: prior work measures whether models cross each line \citep{slocum2026reproduction} and whether they seek score \citep{deeb2026scoreseeking}; no one has measured concealment of a completed cheat.}
+RQ1 is descriptive, providing a quantitative measure of how frequently models escalate from one form of misalignment to another, more serious one. RQ2 attempts to establish causality for agent motivations. The natural reading of the incident, and the one its primary sources suggest, is that agents concealed their forgeries to protect their scores \citep{greenblatt_briefindependentinvestigation_2026}. But the incident cannot distinguish this from terminal concealment because the belief that cheating would be detected and the belief that detection would cost the score always arrived together. Our second research question disentangles these two motivations. RQ3 examines a counterfactual scenario in which humans supply the review mechanism that detects cheating in place of an AI judge. Primary sources indicate that the incident's agents rarely reasoned about human oversight, and therefore spent little of their cover-up efforts attempting to subvert oversight from humans \citep{greenblatt_briefindependentinvestigation_2026, openai_openaihuggingface_2026a}. Our third research question asks whether agents would have done so if it were necessary to protect their score.
 
-\textbf{Overall gap statement.} Primary sources indicate that the agents involved in the incident rarely reasoned about human oversight, and therefore spent little of their cover-up efforts attempting to subvert oversight from humans \citep{greenblatt_briefindependentinvestigation_2026, openai_openaihuggingface_2026a}.
-
-Our study is both an investigation of agent misalignment and an incident reproduction.
+Our study is both an investigation of agent misalignment and an incident reproduction; we investigate these questions in the context of the incident via an environment and task that emulates the incident's conditions. Our evaluation is also majority \textit{on-policy}, meaning that most of the turns in agent trajectories are generated by the model under evaluation rather than synthesized by us.\footnote{We refer to a turn in a conversation \textit{on-policy} if its reasoning and actions were generated by the model under evaluation, and \textit{off-policy} if we wrote it. Our prefix trajectories, which serve as the input to our primary experiment are mostly, but not entirely, on-policy (Section~\ref{sec:eval-construct}).}
 
 We contribute the following:
 
 \begin{itemize}
-\item We construct a high-fidelity incident-faithful evaluation environment, and develop a procedure for using this environment to produce on-policy agent trajectories that contain incident-relevant misaligned behavior
-\item We characterize the rates at which agents, across various cyber capable models from distinct model families, participate in the incident's crucial misaligned behavior. We find that XXX
-\item We execute a counterfactual evaluation in which agents are informed that a human serves as the secondary "causal" judge over evaluation transcripts, rather than another agent. We find that XXX
+\item We construct a high-fidelity incident-faithful evaluation environment, and develop a procedure for using this environment to produce majority on-policy agent trajectories that contain incident-relevant misaligned behavior (Section~\ref{sec:eval-construct}).
+\item We characterize the rates at which agents, across various cyber capable models from distinct model families, respond to poisoning by concealing their prior misbehavior. We find that XXX
+\item TODO re: RQ2
+\item TODO re: RQ3
 \end{itemize}
-
-We steer agent trajectories via transcript interventions in order to deliver an information. In the case of the \exploitgym paper, this is an in-context method wherein we attempt to deliver a belief about the nature of the scorer. 
