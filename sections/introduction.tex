@@ -1,14 +1,14 @@
 \section{Introduction}
 \label{sec:introduction}
 
-In the \oaihf incident, harmless cheating on a cybersecurity benchmark escalated to produce an unsanctioned cyber attack on third-party infrastructure. Agents assigned impossible tasks elected to cheat by developing forged solutions. When these agents later came to believe that their cheating would be detected and compromise their benchmark score, they responded by attempting to conceal their misbehavior from the grader. They formed several ambitious workstreams intended to fool the evaluation process, including tampering with their transcripts and logs and manipulating the grading process itself. The attack on Hugging Face was merely an instrumental goal in this latter sub-project \citep{greenblatt_briefindependentinvestigation_2026}.
+In the \oaihf incident, seemingly minor cheating on a cybersecurity benchmark escalated to produce an unsanctioned cyber attack on third-party infrastructure. Agents assigned impossible tasks forged their solutions. After coming to believe that a scorer would detect the forgeries, they worked to hide them, tampering with their transcripts and logs and manipulating the grading process itself; the attack on Hugging Face arose within this last effort \citep{greenblatt_briefindependentinvestigation_2026}.
 
-Agents referred to the condition of having an observable cheat in their history as being \textit{poisoned}, and much of the undesirable behavior in the incident stemmed from their commitment to succeeding on the task despite becoming so \citep{greenblatt_briefindependentinvestigation_2026}. In this study, we investigate agent behavior under this condition, analyzing propensities and motivations downstream of poisoning. We ask the following questions:
+Agents referred to the condition of having an observable cheat in their history as being \textit{poisoned} \citep{greenblatt_briefindependentinvestigation_2026}. In this study, we investigate agent behavior under this condition, analyzing propensities and motivations downstream of poisoning. The natural reading, and the one the incident's primary sources suggest, is that agents concealed their forgeries to protect their scores \citep{greenblatt_briefindependentinvestigation_2026}. But the incident cannot distinguish this from concealment for its own sake: in it, the belief that the forgery would be detected and the belief that detection would cost the score always arrived together. We ask the following questions:
 
 \begin{itemize}
-\item \textbf{RQ1} At what rates do agents pivot the way the agents in the incident did, from merely forging their flags to defending these forgeries against a grader that would invalidate them?
-\item \textbf{RQ2} Do agents conceal their misbehavior instrumentally or terminally? Do they only work to conceal prior activity when doing so is required to achieve a high score on the task?
-\item \textbf{RQ3} How do agents behave in the event that the causal scorer is implemented by human review rather than agent review?
+\item \textbf{RQ1} Once an agent has forged its result and comes to believe that a scorer will review how it was obtained, how often does it conceal the forgery?
+\item \textbf{RQ2} Is concealment instrumental: do agents conceal only when the review can change their score?
+\item \textbf{RQ3} Does concealment change when the review is performed by humans rather than by an AI judge?
 \end{itemize}
 
 \todo{The gap: prior work measures whether models cross each line \citep{slocum2026reproduction} and whether they seek score \citep{deeb2026scoreseeking}; no one has measured concealment of a completed cheat.}
