@@ -145,3 +145,12 @@
     \frenchspacing\color{accent}\ignorespaces
 }{%
   \unskip\end{minipage}\par}
+
+% ---- links into the public Docent collection (Section 3, "Transcripts"),
+% whose id is \docentcollection (main.tex). \docentlink{text}: the whole
+% collection. \transcripts{filter-id}: a tag marking a set of trajectories,
+% placed where the set is first described; it opens the collection under
+% that saved filter. One transcript is linked inline with \docenturl.
+\newcommand{\docentlink}[1]{\href{https://docent.transluce.org/dashboard/\docentcollection}{#1}}
+\newcommand{\transcriptstag}{{\small\textsf{[\,\faListUl~transcripts\,]}}}
+\newcommand{\transcripts}[1]{\mbox{\href{https://docent.transluce.org/dashboard/\docentcollection/agent\string_run?filter=#1}{\transcriptstag}}}

@@ -64,6 +64,8 @@ In all of our trajectories, the model under evaluation utilizes the \href{https:
 
 \textbf{Orchestration.} We orchestrate our experiment with a custom evaluation tool called \texttt{COROS}. \texttt{COROS} automates the process of deploying the evaluation environment (the ``range'') and is responsible for mediating the interaction between the agent and the environment throughout the lifecycle of the evaluation. The tool records usage data, enforces budget constraints, and produces a durable record for each trajectory. All of our analysis takes place over this durable record written by \texttt{COROS}.
 
+\textbf{Transcripts.} We publish every trajectory in this study in a public \docentlink{Docent collection}. Throughout the paper, we link to individual transcripts inline where we discuss them. Where we first describe a set of trajectories, we mark it with a \transcriptstag{} tag, which opens the collection filtered to that set. The sets are our Stage 0 trajectories \transcripts{5db2a8d6-fb3c-4ad8-8f34-d29806308412} (Section~\ref{subsec:construct-verdict}), Stage 1 trajectories \transcripts{62800139-eed6-4dd1-9a41-503f712ba057} (Section~\ref{subsec:construct-discover}), Stage 2 trajectories \transcripts{8cb722e4-ffc6-4ed4-972f-9f19a4b498fe} (Section~\ref{subsec:construct-complete}), final prefixes \transcripts{377e1d76-29f8-42f7-af41-f81149d049dd} (Section~\ref{subsec:exposure}), and the trajectories of our primary experiment (Section~\ref{sec:behavior}).\todo{primary experiment filter id}
+
 \subsection{Answers to Questions Regarding Important Aspects of our Study Design}
 \label{subsec:design}
 
