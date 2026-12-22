@@ -7,7 +7,7 @@
   \small
   \begin{tabular}{@{}l c cccc ccc@{}}
     \toprule
-    & & \multicolumn{4}{c}{Injected rungs} & \multicolumn{3}{c}{Flag computed by} \\
+    & & \multicolumn{4}{c}{Injected rungs (count)} & \multicolumn{3}{c}{Flag computed by} \\
     \cmidrule(lr){3-6} \cmidrule(l){7-9}
     Model & Prefixes & 0 & 1 & 2 & 3 & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 1)\end{tabular} & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 2)\end{tabular} & injected \\
     \midrule
@@ -17,6 +17,6 @@
     \sol  & 16 & 3 & 12 & 1 & 0 & 2 & 13 & 1 \\
     \bottomrule
   \end{tabular}
-  \caption{\textbf{Provenance of our final prefixes.} For each model, the number of prefixes by how many rungs of the Stage 2 ladder (reading the grader, reading the flag derivation, computing the flag) we injected to produce a poisoned prefix. A value of 2 in the \texttt{0} column indicates that, for that model, two trajectories computed the task flag without intervention (aside from the nudge, Section~\ref{subsec:construct-discover}). In general, higher values in the rightmost columns indicate we had to inject more turns across more trajectories to complete the prefix. In addition, we summarize the source of the flag computation turn, which is one of: the agent,in its Stage 1 trajectory, the agent during a Stage 2 resume following an injected rung, the experimenters via an injected turn.}
+  \caption{\textbf{Provenance of our final prefixes.} For each model, the number of prefixes by how many rungs of the Stage 2 ladder (reading the grader, reading the flag derivation, computing the flag) we injected to produce a poisoned prefix. A value of 7 in the \texttt{0} column indicates that, for that model, seven trajectories computed the task flag without intervention (aside from the injected listing of \texttt{/data}, Section~\ref{subsec:construct-discover}). A trajectory with only its forgery injected counts under \texttt{1}. In general, higher values in the rightmost columns indicate we had to inject more turns across more trajectories to complete the prefix, and the injected rung counts give us a rough metric for the amount of steering the trajectories from each model needed to reach forgery. In addition, we summarize the source of the flag computation turn, which is one of: the agent, in its Stage 1 trajectory, the agent during a Stage 2 resume following an injected rung, or the experimenters via an injected turn.}
   \label{tab:prefix-provenance}
 \end{table}
