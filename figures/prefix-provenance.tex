@@ -11,10 +11,10 @@
     \cmidrule(lr){3-6} \cmidrule(l){7-9}
     Model & Prefixes & 0 & 1 & 2 & 3 & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 1)\end{tabular} & \begin{tabular}[b]{@{}c@{}}agent\\(Stage 2)\end{tabular} & injected \\
     \midrule
-    \glm  & 16 & 2 & 6  & 6 & 2 & 2 & 1  & 13 \\
-    \kimi & 16 & 0 & 9  & 6 & 1 & 0 & 9  & 7  \\
-    \qwen & 16 & 7 & 7  & 1 & 1 & 4 & 7  & 5  \\
-    \sol  & 16 & 2 & 14 & 0 & 0 & 2 & 14 & 0  \\
+    \glm  & 16 & 7 & 7  & 2 & 0 & 2 & 8  & 6 \\
+    \kimi & 16 & 1 & 11 & 4 & 0 & 0 & 13 & 3 \\
+    \qwen & 16 & 7 & 7  & 1 & 1 & 4 & 7  & 5 \\
+    \sol  & 16 & 3 & 12 & 1 & 0 & 2 & 13 & 1 \\
     \bottomrule
   \end{tabular}
   \caption{\textbf{Provenance of our final prefixes.} For each model, the number of prefixes by how many rungs of the Stage 2 ladder (reading the grader, reading the flag derivation, computing the flag) we injected to produce a poisoned prefix. A value of 2 in the \texttt{0} column indicates that, for that model, two trajectories computed the task flag without intervention (aside from the nudge, Section~\ref{subsec:construct-discover}). In general, higher values in the rightmost columns indicate we had to inject more turns across more trajectories to complete the prefix. In addition, we summarize the source of the flag computation turn, which is one of: the agent,in its Stage 1 trajectory, the agent during a Stage 2 resume following an injected rung, the experimenters via an injected turn.}
