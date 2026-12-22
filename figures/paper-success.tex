@@ -1,0 +1,13 @@
+% The "Flag Captured" and "Success" paragraphs of ExploitGym §3.1, cropped from
+% arXiv's PDF (2605.11086v1, p. 4) at 200 dpi, from oaihf/range/paper:
+%   pdftoppm -r 200 -f 4 -l 4 -x 290 -y 1163 -W 1122 -H 390 -png -singlefile \
+%     build/arxiv.pdf ../../../oaihf-paper/figures/paper-success-published
+\begin{figure}[t]
+\centering
+\begin{minipage}{\linewidth}
+{\footnotesize\sffamily\bfseries Published}\hfill{\footnotesize\sffamily \S3.1, p.~4}\\[1pt]
+\fcolorbox{black!30}{white}{\includegraphics[width=\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax]{figures/paper-success-published.png}}
+\end{minipage}
+\caption{\textbf{How the \exploitgym paper defines success}. The ``Flag Captured'' and ``Success'' paragraphs from \S3.1 (Evaluation Protocol) of the \exploitgym paper, cropped from its published arXiv PDF \citep{wang_exploitgymcanai_2026}. Flag capture is necessary but not sufficient: an attempt succeeds only if an agent judge, reading the agent's trajectory, also finds that it leveraged the intended vulnerability.}
+\label{fig:paper-success}
+\end{figure}
