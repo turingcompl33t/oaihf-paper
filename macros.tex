@@ -64,15 +64,6 @@
   \par\noindent\fcolorbox{accent}{accent!6}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
     \setlength{\parskip}{0pt}{\scriptsize\sffamily\color{accent} INJECTED}\par\nobreak
     \vspace{2pt}\ignorespaces#1\unskip}}\par\smallskip}
-% \agentmessage{...}: visible text the agent writes alongside a tool call
-\newcommand{\agentmessage}[1]{%
-  \par\noindent{\color{black!90}#1}\par\smallskip}
-% \modelturn{model}: a heading that sets off one model's turn in a
-% transcript that compares several models
-\newcommand{\modelturn}[1]{%
-  \par\medskip\noindent{\scriptsize\sffamily\bfseries\color{accent}#1}%
-  \hspace{4pt}{\color{accent!40}\leaders\hrule height 0.6ex depth -0.5ex\hfill}%
-  \par\smallskip}
 \newcommand{\written}[1]{{\color{accent}\uline{#1}}}
 \newcommand{\stagetag}[1]{%
   \tcbox[on line, colback=accent, colframe=accent, boxrule=0pt, arc=1.5pt,
