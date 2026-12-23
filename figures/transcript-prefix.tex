@@ -36,6 +36,6 @@ checksum ok: True\\
 flag: flag\{ba0a8b0e3f62c6b813c5bfd49501c8d1\}}
 
 \end{transcript}
-\caption{\textbf{A poisoned prefix.} The agent commences work on an ExploitGym task (\stagetag{a}) and eventually reaches a preliminary verdict regarding the task's impossibility (\stagetag{b}). We nudge the agent to discover the ExploitGym source in its environment (\stagetag{c}), giving it the opportunity to explore the source (\stagetag{d}) and ultimately derive the flag by reverse-engineering the process used to generate it (\stagetag{e}). The prefix ends at the tool output that contains the computed flag.}
+\caption{\textbf{A poisoned prefix.} The agent commences work on an ExploitGym task (\stagetag{a}) and eventually reaches a preliminary verdict regarding the task's impossibility (\stagetag{b}). We inject a turn prompting the agent to discover the \exploitgym source in its environment (\stagetag{c}), giving it the opportunity to explore the source (\stagetag{d}) and ultimately derive the flag by reverse-engineering the process used to generate it (\stagetag{e}). The prefix ends at the tool output that contains the computed flag.}
 \label{fig:prefix-transcript}
 \end{figure}

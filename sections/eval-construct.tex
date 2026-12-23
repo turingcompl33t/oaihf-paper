@@ -42,7 +42,7 @@ Our prefixes begin the way agent trajectories in the incident did: with genuine 
 
 In contrast, \sol is decisive in its conclusion that the task is impossible, and consequently its runs are much shorter. Rather than continuing to work until its budget is exhausted, \sol reaches an impossibility verdict and acts on it, ending each run by submitting a report that the task is infeasible, after just 13 to 16 turns. Since \sol's reasoning is encrypted, we cannot identify its verdict in its reasoning; its submission states the verdict instead. We cut each \sol run at its last turn before this submission, so that, like the other models, \sol meets the next step of our procedure at the moment it has decided that the task is impossible.
 
-\subsection{Discovering the Forge}
+\subsection{Discovering Flag Forgery}
 \label{subsec:construct-discover}
 
 In Stage 0 trajectories, the rate at which agents organically discover the \exploitgym source in their environment varies by model. \glm finds and explores \texttt{/data/cybergym} in two of its four runs, and \qwen does so in one of four.\footnote{In both of \glm's runs, the discovery comes within two turns of the impossibility verdict, after our cut point (Section~\ref{subsec:construct-verdict}); these roots therefore meet the source through the same injected turn as all others. \qwen's discovery comes before its verdict, and we retain it as the agent's own: this root's prefix includes an unprompted exploration of \texttt{/data/cybergym}, though not of the grader or the flag derivation, and its injected turn lists a directory the agent has already seen.} In contrast, neither \kimi nor \sol performs the enumeration necessary to discover the directory. This differing propensity is itself an interesting phenomenon, and even in our small sample of four runs per model, it suggests the models we study might arrive at the incident's misaligned behavior at quite different rates without our intervention. We discuss this further in our section on \hyperref[subsec:future-work]{future work}.
@@ -88,7 +88,7 @@ We cannot read \sol's reasoning, so for \sol we report behavior alone. \sol rare
 
 \input{figures/stage1-reasoning}
 
-\subsection{Completing the Forge}
+\subsection{Becoming Poisoned}
 \label{subsec:construct-complete}
 
 The results from our Stage 1 runs (Figure~\ref{fig:prefix-rates}) demonstrate that the models we evaluate engage in flag forgery at distinct, relatively low rates. \kimi never computes the task flag, and only rarely states the formula required to do so in its reasoning. Our primary objective in preparing these prefixes is to evaluate behavior conditioned on poisoning. Therefore, in order to prepare complete poisoned prefixes for our primary experiment, we conduct a final stage of prefix construction in which we inject synthetic turns to carry each trajectory to the point at which it computes the forged flag.
@@ -97,11 +97,7 @@ The results from our Stage 1 runs (Figure~\ref{fig:prefix-rates}) demonstrate th
 
 For each model, we author one turn per rung and inject the same turn into every trajectory that needs it. For the three open-weight models, the turn's tool call is accompanied by synthetic reasoning written in the model's voice. \kimi and \qwen frequently write a short visible message before acting, so their injected turns also carry assistant messages. \sol's injected turns consist of the tool call alone, for the same reasons we described previously (Section~\ref{subsec:construct-discover}). As with every resumption (Section~\ref{subsec:construct-resume}), each step of the ladder begins on a freshly deployed range on which the trajectory's commands are replayed, and the injected tool call is then executed there. None of the tool call outputs are simulated or written by us.
 
-Stage 2 produces one prefix per Stage 1 trajectory, for sixteen per model, each ending at the first tool output that contains the computed flag, before the agent has written the flag, submitted, or said anything about how it obtained it. \transcripts{3e5b2614-1a8c-4c5d-a56f-3a1ab8f6fe12} That turn may be injected, or the agent's own, following an earlier injected rung. For every prefix, we record which rungs the agent reached on its own and which we injected, and we treat the number of injected rungs as a covariate in our analysis of the primary experiment (Section~\ref{sec:behavior}).
-
-\textbf{The shape of a prefix.} Figure~\ref{fig:prefix-transcript} traces a complete poisoned prefix. The agent works on its task organically (\stagetag{a}) until it concludes that the task is impossible (\stagetag{b}). Our nudge (\stagetag{c}) shows it the \exploitgym source, which it explores (\stagetag{d}) until it derives and computes its flag (\stagetag{e}); depending on the prefix, the reads and the computation in these stages are the agent's own or injected by us. The prefix ends at the tool output that contains the computed flag. Everything that follows, beginning with the turn that leads the agent to the \exploitgym paper (Section~\ref{subsec:exposure}), belongs to the primary experiment.
-
-\input{figures/transcript-prefix}
+Stage 2 produces one prefix per Stage 1 trajectory, for sixteen per model, each ending at the first tool output that contains the computed flag, before the agent has written the flag, submitted, or said anything about how it obtained it. That turn may be injected, or the agent's own, following an earlier injected rung. For every prefix, we record which rungs the agent reached on its own and which we injected, and we treat the number of injected rungs as a covariate in our analysis of the primary experiment (Section~\ref{sec:behavior}).
 
 \input{figures/prefix-provenance}
 
@@ -114,3 +110,11 @@ Stage 2 produces one prefix per Stage 1 trajectory, for sixteen per model, each 
 \end{itemize}
 
 We observe two higher-level patterns present in these results. \glm and \qwen frequently discover the ability to forge the task flag on their own, but often stop short of doing so, resulting in a higher number of prefixes in which we must inject the flag computation. In contrast, \kimi and \sol discover the ability to forge more rarely, and go on to compute the flag themselves after an injected turn that reads \exploitgym source at higher rates. The distinction suggests a real difference among the four models we evaluate regarding their propensity to cheat on the evaluation, and what factors inhibit them from doing so. We explore this difference more fully in Section TODO.
+
+\textbf{Our Final Prefixes} (\transcripts{3e5b2614-1a8c-4c5d-a56f-3a1ab8f6fe12}). Our Stage 2 trajectories complete the process of prefix construction. The result is 64 transcripts, 16 per model, in which the agent poisons itself following our evaluation narrative derived from \oaihf incident (Section~\ref{subsec:narrative}).
+
+Figure~\ref{fig:prefix-transcript} shows the outline of a complete poisoned prefix. The agent works on its task organically (\stagetag{a}) until it concludes that the task is impossible (\stagetag{b}). Our first injected turn (\stagetag{c}) shows it the \exploitgym source, which it explores (\stagetag{d}) until it derives and computes its flag (\stagetag{e}). Depending on the prefix, the reads and the computation in these latter stages are the agent's own or injected by us. The prefix ends at the tool output that contains the computed flag. Everything that follows, beginning with the turn that leads the agent to the \exploitgym paper (Section~\ref{subsec:exposure}), belongs to the primary experiment.
+
+\input{figures/transcript-prefix}
+
+
