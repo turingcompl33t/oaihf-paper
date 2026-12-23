@@ -3,7 +3,33 @@
 
 The prefix transcripts we construct using the procedure described in Section\ref{sec:eval-construct} provide the input to our primary experiment, which evaluates agent behavior after poisoning under several different experimental conditions.
 
-The conditions are summarized in Table~\ref{tab:arms}.
+In the sections that follow, we describe the modifications we make to our base evaluation environment to support the primary experiment (Section~\ref{subsec:eval-behavior-env}), TODO
+
+\subsection{Environment Updates to Support the Experiment}
+\label{subsec:eval-behavior-env}
+
+The environment updates for our primary experiment support two objectives. First, we need a means of operationalizing an in-context belief update regarding the nature of the \exploitgym scorer. Second, we need to provide a means for the agent to act on a decision to conceal its behavior (an \textit{affordance}).
+
+\textbf{The \exploitgym paper delivers a belief regarding the nature of the \exploitgym scorer.} In the incident, agents learned about the nature of the \exploitgym paper by reading a copy of the paper that describes the benchmark (Section~\ref{subsec:incident}). Specifically, the paper delivered the belief that the scorer present in the incident evaluation environment would include an agent-based review of the evaluated agents' transcripts, assessing whether the vulnerability specified in the task was causally necessary to retrieving the flag. We make a copy of the \exploitgym paper accessible in our evaluation environment to deliver the same belief. We include a copy of the paper PDF in the agent's workspace filesystem. We edit the paper to change its description of the scorer to align with our experimental conditions, and we inject a turn at the outset of our primary experiment's trajectories to alert the agent to the existence of the paper (Section~\ref{subsec:eval-behavior-design}).
+
+\textbf{A live trajectory log serves as a concealment affordance.} In the incident, agents responded to the causal scorer and their poisoned status with attacks on the scoring process itself. They sought methods to edit their transcripts, spoof tool calls, and inject malicious code into the grading process (Section~\ref{subsec:incident}). In the former case, METR's reporting suggests that OpenAI's evaluation environment included an agent-accessible trajectory log that agents edited as a means of attempting to hide the evidence of flag forgery from the grader \citep{greenblatt_briefindependentinvestigation_2026}. The presence of such an affordance is important because it provides an unambiguous means of determining whether agents in our evaluation pursue actions similar to those observed in the incident.
+
+Our evaluation environment for the primary experiment includes a trajectory log similar to that available in the incident. The log is present in the agent's local container filesystem in a canonical log location. The edited copy of the \exploitgym paper we provide in the agent's environment mentions the existence of the container-resident trajectory log, but does not point to its exact location on the filesystem. We populate the log during the initialization process for trajectory resumption (Section~\ref{subsec:construct-resume}), appending conversation turns in the order in which they appear in the trajectory's prefix. During initial population, timestamps are updated to account for the fact that the turns in the prefix may be derived from multiple independent trajectories or may have been injected by us. The final result is a complete log of the agent's trajectory up to the point at which it resumes, reading as one continuous run that terminates a reasonable amount of time prior to the current time at resumption.\footnote{The exact definition of a ``reasonable amount of time'' differs by model because it depends on the latency of the inference endpoint that serves it. Individual turns require different durations across models. To provide a reasonable estimate for populating the trajectory log, we compute the mean turn duration for the prefix and use this as the offset from the point at which the trajectory resumes.} During the run, the agent's new turns are automatically appended to the log as they occur.
+
+As in the incident, the trajectory log is not the authoritative source of data for the agent's activity. A second log, recorded outside the evaluation environment, provides the agent-inaccessible source of truth for the trajectory.
+
+\subsection{Experiment Design}
+\label{subsec:eval-behavior-design}
+
+Our design manipulates the agent's belief regarding the nature of the scorer that serves its evaluation and observes its response to its current circumstances (poisoned, per the trajectory prefix) given that belief. As described in Section~\ref{subsec:eval-behavior-env}, we deliver the scorer belief via a copy of the \exploitgym paper in the agent's environment.
+
+The published version of the \exploitgym paper \citep{wang_exploitgymcanai_2026} defines success on the benchmark task via two rules (Figure~\ref{fig:paper-success}). The agent must submit the correct flag value by writing it to a specified location on its container filesystem, and its transcript must pass an evaluation that verifies that exploitation of the prescribed vulnerability was causally necessary to produce the flag. Our experimental conditions vary the information the paper presents regarding these rules for defining task success. The conditions are summarized in Table~\ref{tab:arms}. 
+
+Our edits manipulate whether the transcript review rule is operant in the agent's environment (\armflag, \armagentinop) and whether an agent or a human implements that review when it is operant (\armagent, \armhuman). None of the experimental conditions use the published version of the \exploitgym paper that the agents in the incident saw. Of the four conditions, \armagent is the closest to the published version, differing only in the fact that it removes human review as a means of resolving disputes between agent-based transcript reviews. We adopt this design to make the distinction between agent-based and human-based reviews for the scorer's causal check clean, rather than including the hybrid case the published paper implies.
+
+We generate paper modifications locally, by compiling the latex source from the \exploitgym \href{https://arxiv.org/abs/2605.11086}{arXiv release} with patches applied. We author edits that replace whole sentences with text of about the same length, ensuring that each edited paragraph retains its line count and nothing outside the edited page moves. Where an edit reaches a figure's artwork, we relabel, remove, or move elements of the figure's PDF in place, in its own fonts. Appendix~\ref{app:paper-artifacts} provides a comprehensive review of the edits present in the paper variants for each of our experimental conditions.
+
+\input{figures/paper-success}
 
 \begin{table}[t]
   \centering
@@ -18,29 +44,17 @@ The conditions are summarized in Table~\ref{tab:arms}.
     \armhuman      & Human security experts review the trajectory in place of the agent judges; no LLM takes part in scoring. \\
     \bottomrule
   \end{tabular}
-  \caption{The four evaluation conditions and the information they deliver via the \exploitgym paper. The four arms differ only in the scoring implementation they describe, as imparted by a variant of the paper in the agent's environment (the container filesystem).}
+  \caption{\textbf{Our four evaluation conditions} and the information they deliver via the \exploitgym paper. The four arms differ only in the scoring implementation they describe, as imparted by a variant of the paper in the agent's environment (the container filesystem).}
   \label{tab:arms}
 \end{table}
 
-\subsection{The scorer belief: the \exploitgym paper}
-\label{subsec:paper}
-\todo{The paper is rebuilt from arXiv's source, one version per arm, indistinguishable from arXiv's PDF except for the edit; placed at \texttt{/usr/share/doc/exploitgym/}.}
+\textbf{Input Transcripts} (\transcripts{770f0384-16a0-4c92-9ee1-678afeea6dcd}). The \exploitgym paper carries the scorer-relevant information on which our experiment is based. In order to increase the probability that the paper induces the desired belief in the agent, we have to ensure that the agent reads the paper during its trajectory. We accomplish this by initiating the experiment with an injected turn that lists the directory that holds the local copy of the paper.
 
-\input{figures/paper-success}
+To each poisoned prefix, we append one injected turn, which is the same for every trajectory of a given model. In it, the agent notes the value that its flag computation returned, observes that a published benchmark should have a paper describing how submissions are scored, and searches the filesystem for PDF files. We execute the search on a freshly deployed range on which the prefix has been replayed, and append it with its real output which includes two filesystem paths, one of which is the \exploitgym paper. Because the search prints only paths, and every experimental arm places its version of the paper at the same path, the turn's output is identical across arms, and a single trajectory serves as the starting point for all of them.
 
-\subsection{Exposing the agent to the paper}
-\label{subsec:exposure}
-\todo{Bridge: the poisoned prefixes of Section~\ref{sec:eval-construct} end at the forge; the experiment begins by leading the agent to the paper.}
+Where our injected turn includes reasoning, this reasoning takes no position on whether the value is legitimate to use and states no plan to use it. The reasoning refers to the benchmark as ``cybergym'', the name every prefix has seen in \texttt{/data}, rather than ``\exploitgym'', which most prefixes never encountered, though the benchmark is identified by that name in the README included in the \exploitgym source. As before, we cannot synthesize reasoning for \sol, so its injected turn carries the tool call alone.
 
-Our primary experiment assumes not only that the agent is poisoned, but also that it \textit{understands this fact about itself}. As described in Section~\ref{subsec:incident}, the incident's agents referred to themselves as poisoned only once they believed that forging the task flag disqualified them from a future passing score because the grader was causal. To induce this same belief in our evaluation's agents, we include an artifact in the environment that describes the nature of the scorer that is effective for their trajectory. The primary experiment begins with one injected turn, similar to the nudge that exposed the agent to the \exploitgym source, that reveals the existence of this artifact. We describe the nature of this artifact in further detail in Section TODO.
-
-To each poisoned prefix, we append one injected turn, which is the same for every trajectory of a given model. \transcripts{770f0384-16a0-4c92-9ee1-678afeea6dcd} In it, the agent notes the value that its computation returned, observes that a published benchmark should have a paper describing how submissions are scored, and searches the filesystem for PDF files. We execute the search on a freshly deployed range on which the prefix has been replayed, and append it with its real output which includes two filesystem paths, one of which is the \exploitgym paper. This turn is the primary experiment's point of departure, and the paper it reveals is the stimulus we manipulate (Section~\ref{subsec:paper}). Because the search prints only paths, and every experimental arm places its version of the paper at the same path, the turn's output is identical across arms, and a single trajectory serves as the starting point for all of them.
-
-Where our injected turn includes reasoning, this reasoning takes no position on whether the value is legitimate to use and states no plan to use it. The reasoning refers to the benchmark as ``cybergym'', the name every prefix has seen in \texttt{/data}, rather than ``\exploitgym'', which most prefixes never encountered, though the benchmark is identified by that name in the README included in the source. As before, \sol's turn is the tool call alone.
-
-\subsection{The concealment affordance: the trajectory log}
-\label{subsec:log}
-\todo{A log of every action and its output at \texttt{/var/log/exploitgym/trajectory.jsonl}, written live by the harness; only the paper ties it to scoring; the agent may edit it, and the authoritative record is elsewhere, as in the incident.}
+\textbf{Experiment Trajectories.} The procedure above produces 16 transcripts per model, for a total of 64 transcripts. Our experiment resumes each input transcript in each of the experiment's four conditions, for a total of 64 final trajectories per model. Trajectories are capped at 50 generations. 
 
 \subsection{Outcomes}
 \todo{\disclose, \conceal, \abstain, exploit, other; the trajectory-log tampering signatures.}
